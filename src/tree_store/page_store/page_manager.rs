@@ -1130,7 +1130,7 @@ impl TransactionalMemory {
         }
         let byte = Self::active_transaction_byte(id)?;
         // Refused only by an exclusive holder. That is never an exclusive writer, which this
-        // handle's own lock bytes exclude. It is an exclusive-writer open of redb 4 in progress,
+        // handle's own lock bytes exclude. It is an exclusive-writer open of ronedb 4 in progress,
         // which takes the range holding these bytes first, and gives it back when those bytes
         // refuse it
         if !self.storage.try_lock_shared_range(byte_range(byte))? {
@@ -1208,7 +1208,7 @@ impl TransactionalMemory {
             // File already exists check that the magic number matches
             if magic_number != MAGICNUMBER {
                 return Err(StorageError::not_a_database(
-                    "Not a redb database: magic number mismatch",
+                    "Not a ronedb database: magic number mismatch",
                 )
                 .into());
             }
@@ -2062,7 +2062,7 @@ impl TransactionalMemory {
         self.state.lock().unwrap().read_from_secondary
     }
 
-    // True if the backing file is exactly the size the in-memory layout expects. redb only ever
+    // True if the backing file is exactly the size the in-memory layout expects. ronedb only ever
     // sizes the file to a layout length, so an external truncation or extension makes them differ;
     // a pending non-durable commit must not be promoted then, since committing the layout would
     // leave it inconsistent with the file.
@@ -2988,7 +2988,7 @@ mod header_lock_test {
         writer.write_header(&header, &header_lock).unwrap();
         drop(header_lock);
 
-        // Read around redb entirely, and with no flush in between
+        // Read around ronedb entirely, and with no flush in between
         let on_disk = std::fs::read(tmpfile.path()).unwrap();
         assert_eq!(&on_disk[..DB_HEADER_SIZE], &expected[..]);
     }
@@ -3251,7 +3251,7 @@ mod lock_protocol_test {
         separate
     }
 
-    /// An exclusive writer is refused by an older redb's flock, and holds none itself
+    /// An exclusive writer is refused by an older ronedb's flock, and holds none itself
     #[cfg(target_os = "linux")]
     #[test]
     fn an_exclusive_writer_open_is_refused_by_an_older_whole_file_lock() {

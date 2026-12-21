@@ -13,7 +13,7 @@ use core::ops::{Bound, Range, RangeFrom, RangeFull, RangeInclusive, RangeTo, Ran
 /// Unlike a plain [`RangeBounds`] bound, the borrowed key type is a parameter of the implementing
 /// range type rather than of the method, so `..` carries no type to infer and needs no annotation.
 ///
-/// This trait is sealed and cannot be implemented outside of redb.
+/// This trait is sealed and cannot be implemented outside of ronedb.
 ///
 /// [`RangeBounds`]: core::ops::RangeBounds
 pub trait KeyRange<K: Key>: Sealed {

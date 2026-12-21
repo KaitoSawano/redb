@@ -1,5 +1,5 @@
 [package]
-name = "redb-fuzz"
+name = "ronedb-fuzz"
 version = "0.0.0"
 authors = ["Automatically generated"]
 publish = false
@@ -15,7 +15,7 @@ tempfile = "3.2.0"
 rand = "0.10.1"
 rand_distr = "0.6"
 
-[dependencies.redb]
+[dependencies.ronedb]
 path = ".."
 
 # Prevent this from interfering with workspaces
@@ -23,8 +23,8 @@ path = ".."
 members = ["."]
 
 [[bin]]
-name = "fuzz_redb"
-path = "fuzz_targets/fuzz_redb.rs"
+name = "fuzz_ronedb"
+path = "fuzz_targets/fuzz_ronedb.rs"
 test = false
 doc = false
 

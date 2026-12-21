@@ -157,7 +157,7 @@ jobs:
             rustup target add wasm32-unknown-unknown
             # Not possible to set default members for specific a target:
             # https://github.com/rust-lang/cargo/issues/6179
-            command="cargo check -p $(cargo pkgid) -p redb-derive --target wasm32-unknown-unknown"
+            command="cargo check -p $(cargo pkgid) -p ronedb-derive --target wasm32-unknown-unknown"
             $command
             $command --all-features
             $command --no-default-features
@@ -167,7 +167,7 @@ jobs:
         if: matrix.os == 'ubuntu-latest'
         run: |
             rustup target add thumbv7em-none-eabihf
-            # Uses cargo pkgid because "redb" is ambiguous with the test dependency on an old version of redb
+            # Uses cargo pkgid because "ronedb" is ambiguous with the test dependency on an old version of ronedb
             cargo check -p $(cargo pkgid) --target thumbv7em-none-eabihf --no-default-features
             # The features that are supported alongside no_std. uuid needs std, and cache_metrics
             # needs 64-bit atomics, which this target lacks.
@@ -178,7 +178,7 @@ jobs:
 
       - name: Run no_std backend regression
         if: matrix.os == 'ubuntu-latest'
-        run: cargo run --manifest-path crates/redb-no-std-test/Cargo.toml
+        run: cargo run --manifest-path crates/ronedb-no-std-test/Cargo.toml
 
       - name: Clippy (default features)
         run: cargo clippy --all --all-targets -- -Dwarnings

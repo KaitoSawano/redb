@@ -6,9 +6,9 @@
 //! `Corrupted("File truncated below stored layout")` -- permanent data loss -- even though the
 //! previous durable state was intact. The fix makes the file extension durable as the file grows.
 
-use redb::ReadableTable;
-use redb::backends::InMemoryBackend;
-use redb::{BackendError, Database, ReadableDatabase, StorageBackend, TableDefinition};
+use ronedb::ReadableTable;
+use ronedb::backends::InMemoryBackend;
+use ronedb::{BackendError, Database, ReadableDatabase, StorageBackend, TableDefinition};
 use std::io::ErrorKind;
 use std::sync::{Arc, Mutex};
 

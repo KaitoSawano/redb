@@ -1,17 +1,17 @@
-# redb design
+# ronedb design
 
 --------------------------------------------------------------------------------------------------
 
-redb is a simple, portable, high-performance, ACID, embedded key-value store.
+ronedb is a simple, portable, high-performance, ACID, embedded key-value store.
 
-Each redb database contains a collection of tables, and supports a single writer and multiple
-concurrent readers. redb uses MVCC to provide isolation, and provides a single isolation level:
+Each ronedb database contains a collection of tables, and supports a single writer and multiple
+concurrent readers. ronedb uses MVCC to provide isolation, and provides a single isolation level:
 serializable, in which all writes are applied sequentially.
 
 Each table is a key-value mapping providing an interface similar to `BTreeMap`.
 
 # File format
-Logically, a redb database file consists of some metadata, and several B+trees:
+Logically, a ronedb database file consists of some metadata, and several B+trees:
 * pending free tree: mapping from transaction ids to the list of pages they freed
 * table tree: name -> table definition mapping of table names to their definitions
 * data tree(s) (per one table): key -> value mapping for table
@@ -99,9 +99,9 @@ inspired by the PNG magic number.
   primary, and clear with a second write once that first write has been flushed. While it is set, other processes
   serve the secondary slot. See the "Header synchronization" section below.
 
-redb relies on the fact that this is a single byte to perform atomic commits.
+ronedb relies on the fact that this is a single byte to perform atomic commits.
 
-`page size` is the size of a redb page in bytes
+`page size` is the size of a ronedb page in bytes
 
 `region header pages` is the number of pages in each region's header
 
@@ -232,7 +232,7 @@ only after a clean shutdown; the latter is usable even after a crash.
 
 ## B+tree pages
 
-redb stores data in a B+tree, in which only leaf pages contain key-value pairs; branch pages
+ronedb stores data in a B+tree, in which only leaf pages contain key-value pairs; branch pages
 contain only routing keys and pointers to their children. A routing key sorts at or above every key
 in the child before it, and below every key in the child after it. Routing keys are never
 deserialized, so they may be prefixes rather than full keys that exist in the tree. Allocated pages
@@ -321,10 +321,10 @@ described below:
 All data is checksumed when written, using a non-cryptographic Merkle tree with XXH3_128. This
 allows a partially committed transaction to be detected and rolled back, after a crash.
 
-All redb transactions are atomic, and use one of the following commit strategies.
+All ronedb transactions are atomic, and use one of the following commit strategies.
 
 ## Non-durable commits
-redb supports "non-durable" commits, meaning that there is no guarantee of durability. However, in the event of a crash
+ronedb supports "non-durable" commits, meaning that there is no guarantee of durability. However, in the event of a crash
 the database is still guaranteed to be consistent, and will return to either the last non-durable commit or the last
 full commit that was made.
 Non-durable commits are implemented with an in-memory flag that directs readers to read from the secondary page,
@@ -355,7 +355,7 @@ occur during the fsync:
 
 ## 2-phase durable commits (2PC)
 A 2-phase commit strategy can also be used which mitigates a theoretical attack when handling malicious data
-and when the attacker has high degree of control over the redb process (see below).
+and when the attacker has high degree of control over the ronedb process (see below).
 First, data is written to a new copy of the B+tree, second an `fsync` is performed,
 finally the byte controlling which copy of the B+tree is the primary is flipped and a second `fsync` is performed.
 
@@ -386,8 +386,8 @@ many other values (all the other keys in the B+tree root, along with their child
 
 # MVCC (multi-version concurrency control)
 
-redb uses MVCC to isolate transactions from one another. This is implemented on top of the copy-on-write
-B+tree data structure which underlies most of redb. Read transactions make a private copy of the root
+ronedb uses MVCC to isolate transactions from one another. This is implemented on top of the copy-on-write
+B+tree data structure which underlies most of ronedb. Read transactions make a private copy of the root
 of the B+tree, and are registered in the database so that no pages that root references are freed.
 When a write transaction frees a page it is pushed into a queue, and only reused after all read transactions
 that could reference it have completed.
@@ -553,7 +553,7 @@ The multi-process concurrency modes rely on file range locks and define the foll
 | `BASE + 1024`             | active transaction base (TXN_BASE) |
 | `TXN_BASE..2^63`          | active transaction range           |
 
-The backend-reserved bytes are for backend-specific functionality. redb core leaves them
+The backend-reserved bytes are for backend-specific functionality. ronedb core leaves them
 unlocked except during whole-file fallback, and never queries them.
 
 ### "writer byte"
@@ -630,7 +630,7 @@ Each process must assume that observing a new committed transaction id means tha
 does not have pinned (i.e. reachable from a live transaction) may have been freed and reused invalidating
 their cache entry.
 
-For simplicity, redb currently invalidates all cached pages whenever a transaction begins and
+For simplicity, ronedb currently invalidates all cached pages whenever a transaction begins and
 observes a new committed transaction id, except in single writer mode where the writer never needs
 to handle external cache invalidation events.
 
@@ -703,7 +703,7 @@ and one for the system tree.
 * Removed the allocator state. Instead, the "quick repair" code path is used.
 
 # Assumptions about underlying media
-redb is designed to be safe even in the event of power failure or on poorly behaved media.
+ronedb is designed to be safe even in the event of power failure or on poorly behaved media.
 Therefore, we make only a few assumptions about the guarantees provided by the underlying filesystem:
 1. single byte writes are atomic: i.e., each byte will be written completely or not at all,
    even in the event of a power failure

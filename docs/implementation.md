@@ -1,11 +1,11 @@
-# redb implementation decisions
+# ronedb implementation decisions
 
 This document serves as a record of implementation decisions, beyond [design.md](./design.md) that
 apply to the code base:
 
 ### Why is `Value::from_bytes()` infallible?
 
-redb guarantees that, with an intact database file, the slice passed to `from_bytes()` is the result
+ronedb guarantees that, with an intact database file, the slice passed to `from_bytes()` is the result
 of `as_bytes()` on the same type -- this guarantee will not be removed because that would place
 unnecessary complexity on implementors of `Value`. Therefore, any custom type which encounters a
 decoding failure is assumed to be buggy, and the user is responsible for fixing their code.
@@ -24,7 +24,7 @@ evidence should layer their own integrity check.
 ### Which operations report a corrupted file?
 
 `check_integrity()`, and an open with `Builder::set_check_integrity_on_open(true)`, verify every
-page checksum before decoding anything, and report a file corrupted outside redb as
+page checksum before decoding anything, and report a file corrupted outside ronedb as
 `StorageError::Corrupted` instead of panicking. A plain `open()` trusts the file and may panic on a
 corrupted one. The hot paths (reads and writes on Tables) do not verify checksums, and their behavior
 on corrupted files is unspecified except that it will never cause undefined behavior; it may

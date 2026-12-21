@@ -52,7 +52,7 @@ pub struct TypeName {
     classification: TypeClassification,
     name: String,
     // In-memory only; never serialized. For a composite (`Option`, `Vec`, tuple, array), this
-    // records the classification that older redb versions stored, so that their tables still
+    // records the classification that older ronedb versions stored, so that their tables still
     // match on open. That old spelling is ambiguous for colliding user and built-in composites.
     // `None` for leaf types, flat user-defined types, and deserialized names.
     legacy_classification: Option<TypeClassification>,
@@ -137,7 +137,7 @@ impl TypeName {
         self
     }
 
-    // Whether `stored` (read from an existing database) is the spelling an older redb version
+    // Whether `stored` (read from an existing database) is the spelling an older ronedb version
     // wrote for this same composite. Composites were classified `Internal` (or `Internal2` for
     // variable-width tuples); accepting that spelling keeps those databases readable, but cannot
     // distinguish legacy colliding user composites from built-in composites. A flat user-defined
@@ -151,7 +151,7 @@ impl TypeName {
     }
 }
 
-/// Types that implement this trait can be used as values in a redb table
+/// Types that implement this trait can be used as values in a ronedb table
 pub trait Value: Debug {
     /// `SelfType<'a>` must be the same type as Self with all lifetimes replaced with 'a
     type SelfType<'a>: Debug + 'a
@@ -226,7 +226,7 @@ impl MutInPlaceValue for &[u8] {
     }
 }
 
-/// Trait which allows the type to be used as a key in a redb table
+/// Trait which allows the type to be used as a key in a ronedb table
 pub trait Key: Value {
     /// Compare data1 with data2.
     ///
@@ -1064,8 +1064,8 @@ mod tests {
     fn classification_is_readable_through_reconstruction() {
         // The derive macro reads a field type's classification by rebuilding its `TypeName`
         // through `TypeName::new` and comparing, because the generated code has to compile
-        // against older redb versions that lack `is_user_defined()` (see `#[redb(crate)]` in
-        // redb-derive). Equality must keep agreeing with `is_user_defined()` for every
+        // against older ronedb versions that lack `is_user_defined()` (see `#[ronedb(crate)]` in
+        // ronedb-derive). Equality must keep agreeing with `is_user_defined()` for every
         // classification.
         let samples = [
             TypeName::new("Plain"),
@@ -2035,7 +2035,7 @@ mod tests {
         assert!(
             <(FakeU32, u64) as Value>::type_name().matches_legacy(&TypeName::internal("(u32,u64)"))
         );
-        // Variable-width tuple: legacy spelling is Internal2, NOT Internal. redb 2.6 used a
+        // Variable-width tuple: legacy spelling is Internal2, NOT Internal. ronedb 2.6 used a
         // different variable-width tuple encoding (it had no Internal2), so its Internal-tagged
         // tables are deliberately not re-accepted.
         assert!(

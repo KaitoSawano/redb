@@ -1,4 +1,4 @@
-# redb
+# ronedb
 
 ![CI](https://github.com/cberner/redb/actions/workflows/ci.yml/badge.svg)
 [![Crates.io](https://img.shields.io/crates/v/redb.svg)](https://crates.io/crates/redb)
@@ -8,16 +8,16 @@
 
 A simple, portable, high-performance, ACID, embedded key-value store.
 
-redb is written in pure Rust and is loosely inspired by [lmdb](http://www.lmdb.tech/doc/). Data is stored in a collection
+ronedb is written in pure Rust and is loosely inspired by [lmdb](http://www.lmdb.tech/doc/). Data is stored in a collection
 of copy-on-write B+trees. For more details, see the [design doc](docs/design.md)
 
 ```rust
-use redb::{Database, Error, ReadableDatabase, ReadableTable, TableDefinition};
+use ronedb::{Database, Error, ReadableDatabase, ReadableTable, TableDefinition};
 
 const TABLE: TableDefinition<&str, u64> = TableDefinition::new("my_data");
 
 fn main() -> Result<(), Error> {
-    let db = Database::create("my_db.redb")?;
+    let db = Database::create("my_db.ronedb")?;
     let write_txn = db.begin_write()?;
     {
         let mut table = write_txn.open_table(TABLE)?;
@@ -49,10 +49,10 @@ are any future changes to it.
 
 ## `no_std`
 
-Turning off the `std` feature builds redb without the standard
+Turning off the `std` feature builds ronedb without the standard
 library. It needs `alloc`, `panic = "abort"`, and a target with atomic compare-and-swap -- Cortex-M3
 and above, but not Cortex-M0. Embedded targets abort on panic by default. Tests always unwind, so
-tests run on the host need the `std` feature, which a dev-dependency on redb can enable. There is no
+tests run on the host need the `std` feature, which a dev-dependency on ronedb can enable. There is no
 filesystem, so storage is supplied by implementing `StorageBackend`, which reports failures with
 `BackendError::Other`, and passing it to `Builder::create_with_backend()` or
 `Builder::open_read_only_with_backend()`. The `uuid` feature requires std, and `cache_metrics`
@@ -64,13 +64,13 @@ requires a target with 64-bit atomics.
 [`podman`](https://podman.io/) are required.
 Toolchain setup, dependency vendoring, and `cargo-deny` checks may use network access without
 compiling project dependencies. Other development recipes continue to run on
-the host. Cargo build artifacts are cached in the `redb-sandbox-target` Podman
+the host. Cargo build artifacts are cached in the `ronedb-sandbox-target` Podman
 volume; remove that volume to force a clean sandbox build.
 
 ## Benchmarks
-redb has similar performance to other top embedded key-value stores such as lmdb and rocksdb
+ronedb has similar performance to other top embedded key-value stores such as lmdb and rocksdb
 
-|                                   | redb       | lmdb       | rocksdb        | fjall    | sqlite     |
+|                                   | ronedb       | lmdb       | rocksdb        | fjall    | sqlite     |
 |-----------------------------------|------------|------------|----------------|----------|------------|
 | bulk load (key/s)                 | **608K**   | 593K       | 365K           | 390K     | 386K       |
 | individual writes (txn/s)         | **1.11K**  | 620        | 408            | 414      | 142        |
@@ -91,7 +91,7 @@ redb has similar performance to other top embedded key-value stores such as lmdb
 | uncompacted size                  | 4.00 GiB   | 3.35 GiB   | **558.01 MiB** | 1.85 GiB | 1.10 GiB   |
 | compacted size                    | 650.89 MiB | 741.61 MiB | **459.28 MiB** | 1.85 GiB | 562.30 MiB |
 
-Source code for benchmark [here](./crates/redb-bench-compare/benches/lmdb_benchmark.rs). Results collected on a Ryzen 9950X3D with Samsung 9100 PRO NVMe.
+Source code for benchmark [here](./crates/ronedb-bench-compare/benches/lmdb_benchmark.rs). Results collected on a Ryzen 9950X3D with Samsung 9100 PRO NVMe.
 
 ## License
 

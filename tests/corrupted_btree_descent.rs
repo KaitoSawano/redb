@@ -2,7 +2,7 @@
 //! overflows the stack, which aborts the process rather than unwinding, so it cannot be reported
 //! as an error or caught by the caller. See https://github.com/cberner/redb/issues/1332
 
-use redb::{ReadOnlyDatabase, ReadableDatabase, ReadableTable, StorageError, TableDefinition};
+use ronedb::{ReadOnlyDatabase, ReadableDatabase, ReadableTable, StorageError, TableDefinition};
 use std::path::Path;
 
 const T: TableDefinition<u64, u64> = TableDefinition::new("t");
@@ -91,7 +91,7 @@ fn opens_cleanly(path: &Path) -> bool {
 fn cyclic_branch_pointer_is_reported_rather_than_overflowing_the_stack() {
     let tmpfile = create_tempfile();
     {
-        let db = redb::Database::create(tmpfile.path()).unwrap();
+        let db = ronedb::Database::create(tmpfile.path()).unwrap();
         let txn = db.begin_write().unwrap();
         {
             let mut table = txn.open_table(T).unwrap();
@@ -134,10 +134,10 @@ fn cyclic_branch_pointer_is_reported_rather_than_overflowing_the_stack() {
 
     // An open that checks integrity refuses the file, rather than leaving the cycle to the reads
     assert!(matches!(
-        redb::Database::builder()
+        ronedb::Database::builder()
             .set_check_integrity_on_open(true)
             .open_read_only(tmpfile.path()),
-        Err(redb::DatabaseError::Storage(StorageError::Corrupted(_)))
+        Err(ronedb::DatabaseError::Storage(StorageError::Corrupted(_)))
     ));
 
     let db = ReadOnlyDatabase::open(tmpfile.path()).unwrap();
@@ -170,7 +170,7 @@ fn cyclic_branch_pointer_is_reported_rather_than_overflowing_the_stack() {
 fn iteration_does_not_resume_past_corruption() {
     let tmpfile = create_tempfile();
     {
-        let db = redb::Database::create(tmpfile.path()).unwrap();
+        let db = ronedb::Database::create(tmpfile.path()).unwrap();
         let txn = db.begin_write().unwrap();
         {
             let mut table = txn.open_table(T).unwrap();
@@ -245,7 +245,7 @@ fn iteration_does_not_resume_past_corruption() {
 fn iteration_from_both_ends_latches_after_error() {
     let tmpfile = create_tempfile();
     {
-        let db = redb::Database::create(tmpfile.path()).unwrap();
+        let db = ronedb::Database::create(tmpfile.path()).unwrap();
         let txn = db.begin_write().unwrap();
         {
             let mut table = txn.open_table(T).unwrap();

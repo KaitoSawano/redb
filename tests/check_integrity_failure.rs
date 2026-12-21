@@ -2,7 +2,7 @@
 //! the allocator state, so a failure part way through leaves one that no longer describes the file.
 //! The database must refuse to write rather than allocate against it.
 
-use redb::{
+use ronedb::{
     BackendError, Database, DatabaseError, ReadableDatabase, StorageBackend, StorageError,
     TableDefinition,
 };
@@ -105,7 +105,7 @@ fn writes_are_refused_after_a_failed_check_integrity() {
 
     assert!(matches!(
         db.begin_write(),
-        Err(redb::TransactionError::Storage(StorageError::Corrupted(_)))
+        Err(ronedb::TransactionError::Storage(StorageError::Corrupted(_)))
     ));
 
     // Retrying rebuilds the same allocator state the first call failed to rebuild

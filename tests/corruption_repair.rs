@@ -12,7 +12,7 @@
 //! parsing logic, the file header and the page headers, plus the structural damage a flip cannot
 //! express: truncation, a zeroed page, and pages swapped with each other.
 
-use redb::{
+use ronedb::{
     Database, DatabaseError, MultimapTableDefinition, ReadOnlyDatabase, ReadableDatabase,
     ReadableMultimapTable, ReadableTable, ReadableTableMetadata, StorageError, TableDefinition,
 };

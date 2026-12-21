@@ -1,4 +1,4 @@
-# Agent instructions for redb
+# Agent instructions for ronedb
 
 This file tells coding agents how to work productively in this repository.
 
@@ -14,7 +14,7 @@ The CI workflow pins specific versions; prefer those versions if you hit incompa
 `.github/workflows/ci.yml` for the exact list CI uses.
 
 Python tests (`just test_py`) additionally need `maturin` and Python; only
-install these if you are touching `crates/redb-python`.
+install these if you are touching `crates/ronedb-python`.
 
 ## Before completing a task
 
@@ -26,7 +26,7 @@ preparation, then disables networking and runs `cargo fmt --check`,
 `RUST_BACKTRACE=1`. If any of those fail, fix the underlying issue — do not bypass
 checks.
 
-If you are touching workspace crates beyond the main `redb` crate, run
+If you are touching workspace crates beyond the main `ronedb` crate, run
 `just test_all` instead, which also builds and tests the full workspace.
 
 ## Style guide
@@ -51,7 +51,7 @@ a changelog entry.
 
 ## Fuzzing
 
-`just fuzz` runs the libFuzzer-based harness under `fuzz/` (`fuzz_redb`) with
+`just fuzz` runs the libFuzzer-based harness under `fuzz/` (`fuzz_ronedb`) with
 `-max_len=10000` and no sanitizer. Use it (with an appropriate time limit) when
 changing on-disk format, B-tree logic, transaction/savepoint code, or anything else
 where corner cases matter. Related targets: `just fuzz_ci` (60s
@@ -65,20 +65,20 @@ after a successful repair return `Ok` or `Err` without panicking. Run it when ch
 
 ## Benchmarks
 
-`just bench` runs `redb-bench`'s default benchmark (`redb_benchmark`). Pass a
+`just bench` runs `ronedb-bench`'s default benchmark (`ronedb_benchmark`). Pass a
 different bench name to compare against other engines, e.g.
 `just bench lmdb_benchmark`. `just bench_containerized` runs benchmarks inside
 a memory-limited Docker container (see `Dockerfile.bench`).
 
-The benchmarks are split across two crates. `redb-bench` holds the shared harness
-(`src/lib.rs`: the `BenchDatabase` trait family, the workloads, and the redb
-adapter) plus the benchmarks that only exercise redb. `redb-bench-compare` holds
+The benchmarks are split across two crates. `ronedb-bench` holds the shared harness
+(`src/lib.rs`: the `BenchDatabase` trait family, the workloads, and the ronedb
+adapter) plus the benchmarks that only exercise ronedb. `ronedb-bench-compare` holds
 the benchmarks that compare against other engines, and is the only crate that
 depends on lmdb, RocksDB, fjall, or SQLite. Cargo builds every dev-dependency of
 a package whenever any of its bench targets is built, so keeping those engines
-out of `redb-bench` is what stops `cargo bench --bench redb_benchmark` from
+out of `ronedb-bench` is what stops `cargo bench --bench ronedb_benchmark` from
 compiling RocksDB's vendored C++ sources. Add new engine comparisons to
-`redb-bench-compare`, not `redb-bench`.
+`ronedb-bench-compare`, not `ronedb-bench`.
 
 ## Design / architecture
 

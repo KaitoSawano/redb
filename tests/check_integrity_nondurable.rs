@@ -5,8 +5,8 @@
 //! disk, so external modification is detected; pages still in the write buffer are authoritative
 //! in memory and are written out by the promoting commit.
 
-use redb::ReadableTable;
-use redb::{
+use ronedb::ReadableTable;
+use ronedb::{
     BackendError, Database, Durability, ReadableDatabase, ReadableTableMetadata, StorageBackend,
     TableDefinition,
 };

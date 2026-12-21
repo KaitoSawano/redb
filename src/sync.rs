@@ -1,4 +1,4 @@
-// The synchronization primitives redb locks with. std's are used whenever it is available; builds
+// The synchronization primitives ronedb locks with. std's are used whenever it is available; builds
 // without it get the spinning implementations below.
 
 #[cfg(feature = "std")]
@@ -25,17 +25,17 @@ mod spin {
     use core::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
 
     // Stand-ins for the std synchronization primitives, for targets that have no operating system
-    // to block on. Their APIs mirror std's -- including the LockResult wrapper -- so that redb's
+    // to block on. Their APIs mirror std's -- including the LockResult wrapper -- so that ronedb's
     // call sites are identical in both builds.
     //
     // A waiter spins instead of parking, which only makes progress if the holder is running on
-    // another core. That is the same requirement the rest of redb already has: a single-threaded
-    // program never contends for these locks, because it cannot hold two of redb's handles at
-    // once, and redb never takes a lock from an interrupt handler.
+    // another core. That is the same requirement the rest of ronedb already has: a single-threaded
+    // program never contends for these locks, because it cannot hold two of ronedb's handles at
+    // once, and ronedb never takes a lock from an interrupt handler.
     //
     // Nothing here poisons. Poisoning exists to stop a later thread from trusting state that a
     // panicking thread left half-updated, which requires unwinding past the guard; a no_std
-    // program aborts instead. LockResult is kept anyway, so that redb's error path stays in the
+    // program aborts instead. LockResult is kept anyway, so that ronedb's error path stays in the
     // type system and the std build keeps its poisoning behavior.
 
     /// Mirrors [`std::sync::PoisonError`]. These locks never poison, so this is never returned.

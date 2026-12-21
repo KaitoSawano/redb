@@ -1,4 +1,4 @@
-use redb::{
+use ronedb::{
     CursorError, Database, ReadableDatabase, ReadableTable, ReadableTableMetadata, TableDefinition,
     TransactionError,
 };
@@ -272,7 +272,7 @@ fn bound_positions() {
             table.insert(i, i).unwrap();
         }
 
-        let peeked = |cursor: &mut redb::CursorMut<'_, u64, u64>| {
+        let peeked = |cursor: &mut ronedb::CursorMut<'_, u64, u64>| {
             let prev = cursor.peek_prev().unwrap().map(|(k, _)| k.value());
             let next = cursor.peek_next().unwrap().map(|(k, _)| k.value());
             (prev, next)
@@ -458,7 +458,7 @@ fn populate_u64_table(db: &Database, entries: impl Iterator<Item = (u64, u64)>) 
 }
 
 #[allow(clippy::type_complexity)]
-fn peeked_key(entry: Option<(redb::AccessGuard<u64>, redb::AccessGuard<u64>)>) -> Option<u64> {
+fn peeked_key(entry: Option<(ronedb::AccessGuard<u64>, ronedb::AccessGuard<u64>)>) -> Option<u64> {
     entry.map(|(key, _)| key.value())
 }
 
@@ -856,10 +856,10 @@ fn moves_walk_both_directions() {
         for i in [10u64, 20, 30] {
             table.insert(i, &(i * 7)).unwrap();
         }
-        let step = |cursor: &mut redb::CursorMut<'_, u64, u64>| {
+        let step = |cursor: &mut ronedb::CursorMut<'_, u64, u64>| {
             cursor.next().unwrap().map(|(k, v)| (k.value(), v.value()))
         };
-        let step_back = |cursor: &mut redb::CursorMut<'_, u64, u64>| {
+        let step_back = |cursor: &mut ronedb::CursorMut<'_, u64, u64>| {
             cursor.prev().unwrap().map(|(k, v)| (k.value(), v.value()))
         };
 

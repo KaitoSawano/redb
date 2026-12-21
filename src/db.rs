@@ -48,7 +48,7 @@ use log::{debug, warn};
 /// Locking is optional. Backends that implement it must override the lock methods. Locks belong to
 /// a backend instance and must conflict with locks held by independently opened instances,
 /// including those in the same process. All locks must be released by [`Self::close`].
-/// redb never acquires overlapping locks on the same backend. Failed or refused acquisitions
+/// ronedb never acquires overlapping locks on the same backend. Failed or refused acquisitions
 /// must not acquire any locks or change existing locks.
 ///
 /// Lock bounds refer to byte offsets and may extend beyond the current length of the storage.
@@ -56,16 +56,16 @@ use log::{debug, warn};
 /// must describe a nonempty range. Implementations may reject offsets or lengths that their
 /// underlying locking API cannot represent, with an error other than [`BackendError::Unsupported`].
 ///
-/// redb never queries backend-reserved ranges and only locks them during whole-storage fallback.
+/// ronedb never queries backend-reserved ranges and only locks them during whole-storage fallback.
 /// See the [design document](https://github.com/cberner/redb/blob/master/docs/design.md#lock-bytes).
 ///
 /// Backends that support locking must support one of the following levels:
-/// 1) All representable ranges requested by redb are supported. All concurrency modes will work.
+/// 1) All representable ranges requested by ronedb are supported. All concurrency modes will work.
 /// 2) Only whole-storage locks (`Unbounded, Unbounded` or `Included(0), Unbounded`) are
 ///    supported. Other ranges return [`BackendError::Unsupported`]. Only the `ExclusiveWriter`
 ///    concurrency mode will work.
 /// 3) All inputs return [`BackendError::Unsupported`]. Only the `ExclusiveWriter` concurrency
-///    mode will work, and redb will log a warning on open if logging is enabled.
+///    mode will work, and ronedb will log a warning on open if logging is enabled.
 ///
 /// A lock method's I/O error of kind `Unsupported` counts as [`BackendError::Unsupported`],
 /// whether it is returned as `BackendError::Io` or wrapped in `BackendError::Other`.
@@ -93,7 +93,7 @@ pub trait StorageBackend: 'static + Debug + Send + Sync {
     ///
     /// Must release all locks acquired by one of the lock methods.
     ///
-    /// Note: redb will not access the backend after calling this method and will call it exactly
+    /// Note: ronedb will not access the backend after calling this method and will call it exactly
     /// once: when the [`Database`] is dropped, or, if a [`WriteTransaction`] was live at that
     /// point, when that transaction completes, or if opening the database fails. For a read-only
     /// database, it is called by `ReadOnlyDatabase::close()`, or once the database and all of its
@@ -622,7 +622,7 @@ pub trait ReadableDatabase: Sealed {
     fn cache_stats(&self) -> CacheStats;
 }
 
-/// A redb database opened in read-only mode
+/// A ronedb database opened in read-only mode
 ///
 /// Use [`Self::begin_read`] to get a [`ReadTransaction`] object that can be used to read from the database
 ///
@@ -638,7 +638,7 @@ pub trait ReadableDatabase: Sealed {
 /// Basic usage:
 ///
 /// ```rust
-/// use redb::*;
+/// use ronedb::*;
 /// # use tempfile::NamedTempFile;
 /// const TABLE: TableDefinition<u64, u64> = TableDefinition::new("my_data");
 ///
@@ -689,9 +689,9 @@ impl ReadableDatabase for ReadOnlyDatabase {
 }
 
 impl ReadOnlyDatabase {
-    /// Opens an existing redb database.
+    /// Opens an existing ronedb database.
     ///
-    /// The open trusts the file: if it was corrupted outside redb, the open and the reads after
+    /// The open trusts the file: if it was corrupted outside ronedb, the open and the reads after
     /// it may panic, or take time out of proportion to the size of the file.
     /// [`Builder::set_check_integrity_on_open`] reports corruption as
     /// [`StorageError::Corrupted`] instead.
@@ -800,7 +800,7 @@ impl ReadOnlyDatabase {
     }
 }
 
-/// Opened redb database file
+/// Opened ronedb database file
 ///
 /// Use [`Self::begin_read`] to get a [`ReadTransaction`] object that can be used to read from the database
 /// Use [`Self::begin_write`] to get a [`WriteTransaction`] object that can be used to read or write to the database
@@ -826,7 +826,7 @@ impl ReadOnlyDatabase {
 /// Basic usage:
 ///
 /// ```rust
-/// use redb::*;
+/// use ronedb::*;
 /// # use tempfile::NamedTempFile;
 /// const TABLE: TableDefinition<u64, u64> = TableDefinition::new("my_data");
 ///
@@ -870,19 +870,19 @@ impl ReadableDatabase for Database {
 }
 
 impl Database {
-    /// Opens the specified file as a redb database.
+    /// Opens the specified file as a ronedb database.
     /// * if the file does not exist, or is an empty file, a new database will be initialized in it
-    /// * if the file is a valid redb database, it will be opened
+    /// * if the file is a valid ronedb database, it will be opened
     /// * otherwise this function will return an error
     #[cfg(feature = "std")]
     pub fn create(path: impl AsRef<Path>) -> Result<Database, DatabaseError> {
         Self::builder().create(path)
     }
 
-    /// Opens an existing redb database.
+    /// Opens an existing ronedb database.
     ///
     /// The open trusts a file that was shut down cleanly and may panic if it was corrupted outside
-    /// redb. [`Builder::set_check_integrity_on_open`] reports corruption as
+    /// ronedb. [`Builder::set_check_integrity_on_open`] reports corruption as
     /// [`StorageError::Corrupted`] instead.
     #[cfg(feature = "std")]
     pub fn open(path: impl AsRef<Path>) -> Result<Database, DatabaseError> {
@@ -1025,14 +1025,14 @@ impl Database {
 
     /// Force a check of the integrity of the database file, and repair it if possible.
     ///
-    /// Reports a file corrupted outside redb as [`StorageError::Corrupted`] rather than panicking,
+    /// Reports a file corrupted outside ronedb as [`StorageError::Corrupted`] rather than panicking,
     /// as does an open with [`Builder::set_check_integrity_on_open`]. A plain open makes no such
     /// promise.
     ///
-    /// Note: Calling this function is unnecessary during normal operation. redb will automatically
+    /// Note: Calling this function is unnecessary during normal operation. ronedb will automatically
     /// detect and recover from crashes, power loss, and other unclean shutdowns. This function is
     /// quite slow and should only be used when you suspect the database file may have been modified
-    /// externally to redb, or that a redb bug may have left the database in a corrupted state.
+    /// externally to ronedb, or that a ronedb bug may have left the database in a corrupted state.
     ///
     /// Returns `Ok(true)` if the database passed integrity checks; `Ok(false)` if it failed but was repaired,
     /// and `Err(Corrupted)` if the check failed and the file could not be repaired.
@@ -2371,7 +2371,7 @@ struct RepairConfig<'a> {
     callback: &'a (dyn Fn(&mut RepairSession) + 'static),
 }
 
-/// Configuration builder of a redb [Database].
+/// Configuration builder of a ronedb [Database].
 pub struct Builder {
     page_size: usize,
     region_size: Option<u64>,
@@ -2447,7 +2447,7 @@ impl Builder {
     ///
     /// With this set, the open runs the check and repair of [`Database::check_integrity`]: the
     /// checksum of every page of the committed trees is verified and the allocator state is
-    /// rebuilt. A file altered since redb last wrote it fails to open with
+    /// rebuilt. A file altered since ronedb last wrote it fails to open with
     /// [`StorageError::Corrupted`] instead of being trusted, where a plain open may panic.
     ///
     /// A read-only open runs the same verification, but cannot repair: it does not write to the
@@ -2473,9 +2473,9 @@ impl Builder {
         self
     }
 
-    /// Opens the specified file as a redb database.
+    /// Opens the specified file as a ronedb database.
     /// * if the file does not exist, or is an empty file, a new database will be initialized in it
-    /// * if the file is a valid redb database, it will be opened
+    /// * if the file is a valid ronedb database, it will be opened
     /// * otherwise this function will return an error
     #[cfg(feature = "std")]
     pub fn create(&self, path: impl AsRef<Path>) -> Result<Database, DatabaseError> {
@@ -2500,7 +2500,7 @@ impl Builder {
         )
     }
 
-    /// Opens an existing redb database.
+    /// Opens an existing ronedb database.
     #[cfg(feature = "std")]
     pub fn open(&self, path: impl AsRef<Path>) -> Result<Database, DatabaseError> {
         let file = OpenOptions::new().read(true).write(true).open(path)?;
@@ -2519,7 +2519,7 @@ impl Builder {
         )
     }
 
-    /// Opens an existing redb database.
+    /// Opens an existing ronedb database.
     ///
     /// If the file has been opened for writing (i.e. as a [`Database`]) [`DatabaseError::DatabaseAlreadyOpen`]
     /// will be returned on platforms which support file locks (macOS, Windows, Linux). On other platforms,
@@ -2540,7 +2540,7 @@ impl Builder {
         self.open_read_only_with_backend(FileBackend::from_file(file))
     }
 
-    /// Opens an existing redb database with the given backend, without modifying it.
+    /// Opens an existing ronedb database with the given backend, without modifying it.
     ///
     /// A database requiring recovery is rejected rather than repaired. The locking and concurrency
     /// rules of `open_read_only()` also apply to this method.
@@ -3336,7 +3336,7 @@ mod writer_byte_test {
         use crate::{ReadableDatabase, ReadableTable};
         use std::process::Command;
 
-        const CHILD_PATH: &str = "REDB_TEST_INTERRUPTED_COMPACTION_PATH";
+        const CHILD_PATH: &str = "RONEDB_TEST_INTERRUPTED_COMPACTION_PATH";
         let mut builder = Database::builder();
         builder
             .set_concurrency_mode(ConcurrencyMode::MultiWriter)
@@ -3499,7 +3499,7 @@ mod writer_byte_test {
     /// An open reads the file's length under the header lock, so a create holding that lock is
     /// waited for and its result read, rather than the file being sampled part way through it.
     /// Before, the length was sampled outside any lock: an empty file was called empty and a
-    /// resized one not a redb database, however far the create had got by the time it was read
+    /// resized one not a ronedb database, however far the create had got by the time it was read
     #[test]
     fn an_open_waits_behind_a_creator_instead_of_calling_the_file_empty() {
         use std::io::{Read, Seek, SeekFrom, Write};

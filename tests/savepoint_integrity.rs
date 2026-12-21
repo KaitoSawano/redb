@@ -1,7 +1,7 @@
 //! `check_integrity()` must verify the pages that only a persistent savepoint still references,
 //! since restoring the savepoint makes them the current tree again.
 
-use redb::{Database, DatabaseError, ReadableTable, StorageError, TableDefinition};
+use ronedb::{Database, DatabaseError, ReadableTable, StorageError, TableDefinition};
 use std::fs;
 
 const TABLE: TableDefinition<&str, &[u8]> = TableDefinition::new("table");

@@ -1,9 +1,9 @@
 [package]
-name = "redb"
+name = "ronedb"
 description = "Rust Embedded DataBase"
 readme = "README.md"
 version = "5.0.1"
-# Development and CI files. maturin builds the redb-python sdist from this same file list, so
+# Development and CI files. maturin builds the ronedb-python sdist from this same file list, so
 # they are left out of both packages
 exclude = [
     "fuzz/",
@@ -30,8 +30,8 @@ repository.workspace = true
 authors.workspace = true
 
 [workspace]
-members = [".", "crates/redb-bench", "crates/redb-bench-compare", "crates/redb-derive", "crates/redb-derive-rename-test", "crates/redb-python"]
-default-members = [".", "crates/redb-derive", "crates/redb-derive-rename-test", "crates/redb-python"]
+members = [".", "crates/ronedb-bench", "crates/ronedb-bench-compare", "crates/ronedb-derive", "crates/ronedb-derive-rename-test", "crates/ronedb-python"]
+default-members = [".", "crates/ronedb-derive", "crates/ronedb-derive-rename-test", "crates/ronedb-python"]
 
 [workspace.package]
 edition = "2024"
@@ -59,11 +59,11 @@ tempfile = "3.5.0"
 # for backwards compatibility testing - pin at 2.6.0
 redb2_6 = { version = "=2.6.0", package = "redb" }
 uuid = { version= "1.17.0", features = ["v4"] }
-redb-derive = { path = "./crates/redb-derive" }
+ronedb-derive = { path = "./crates/ronedb-derive" }
 
 [features]
 default = ["std"]
-# Enables linking against the Rust standard library. Turning it off builds redb as a no_std crate;
+# Enables linking against the Rust standard library. Turning it off builds ronedb as a no_std crate;
 # alloc is still required
 std = []
 # Enables log messages

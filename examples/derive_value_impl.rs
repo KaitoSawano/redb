@@ -1,6 +1,6 @@
-use redb::{Database, Error, ReadableDatabase, TableDefinition};
+use ronedb::{Database, Error, ReadableDatabase, TableDefinition};
 
-use redb_derive::{Key, Value};
+use ronedb_derive::{Key, Value};
 
 #[derive(Debug, Key, Value, PartialEq, Eq, PartialOrd, Ord, Clone)]
 struct SomeKey {
@@ -11,7 +11,7 @@ struct SomeKey {
 const TABLE: TableDefinition<SomeKey, u64> = TableDefinition::new("my_data");
 
 fn main() -> Result<(), Error> {
-    let db = Database::create("derived_keys.redb")?;
+    let db = Database::create("derived_keys.ronedb")?;
     let key = SomeKey {
         foo: "example".to_string(),
         bar: 42,

@@ -1,7 +1,7 @@
 #[cfg(any(target_os = "linux", target_vendor = "apple", windows))]
-use redb::backends::FileBackend;
-use redb::backends::InMemoryBackend;
-use redb::{CompactionMode, ConcurrencyMode, Database, DatabaseError, StorageError};
+use ronedb::backends::FileBackend;
+use ronedb::backends::InMemoryBackend;
+use ronedb::{CompactionMode, ConcurrencyMode, Database, DatabaseError, StorageError};
 
 /// The modes in which processes share a file
 fn shared_modes() -> &'static [ConcurrencyMode] {
@@ -16,15 +16,15 @@ fn file_backend(file: std::fs::File) -> FileBackend {
 #[cfg(any(target_os = "linux", target_vendor = "apple", windows))]
 mod shared_reader {
     use super::*;
-    use redb::ReadableTable;
-    use redb::{BackendError, ReadableDatabase, TableDefinition};
+    use ronedb::ReadableTable;
+    use ronedb::{BackendError, ReadableDatabase, TableDefinition};
     use std::path::Path;
     use std::sync::Arc;
     use std::sync::atomic::{AtomicBool, Ordering};
 
     const TABLE: TableDefinition<u64, u64> = TableDefinition::new("x");
 
-    fn shared(mode: ConcurrencyMode) -> redb::Builder {
+    fn shared(mode: ConcurrencyMode) -> ronedb::Builder {
         let mut builder = Database::builder();
         builder.set_concurrency_mode(mode);
         builder
@@ -199,11 +199,11 @@ mod shared_reader {
     /// Simulates power loss: once `dead`, every write is dropped
     #[derive(Debug)]
     struct CrashBackend {
-        inner: redb::backends::FileBackend,
+        inner: ronedb::backends::FileBackend,
         dead: Arc<AtomicBool>,
     }
 
-    impl redb::StorageBackend for CrashBackend {
+    impl ronedb::StorageBackend for CrashBackend {
         fn len(&self) -> Result<u64, BackendError> {
             self.inner.len()
         }
@@ -311,7 +311,7 @@ mod shared_reader {
                 std::thread::spawn(move || {
                     while !stop.load(Ordering::Relaxed) {
                         assert!(matches!(
-                            redb::ReadOnlyDatabase::open(&path),
+                            ronedb::ReadOnlyDatabase::open(&path),
                             Err(DatabaseError::RepairAborted)
                         ));
                         attempts.fetch_add(1, Ordering::Relaxed);
@@ -372,7 +372,7 @@ mod shared_reader {
 #[cfg(any(target_os = "linux", target_vendor = "apple", windows))]
 mod writer_byte {
     use super::*;
-    use redb::TableDefinition;
+    use ronedb::TableDefinition;
     use std::path::Path;
 
     const TABLE: TableDefinition<u64, u64> = TableDefinition::new("x");
@@ -523,7 +523,7 @@ fn a_refused_exclusive_open_does_not_refuse_a_compaction() {
 #[cfg(any(target_os = "linux", target_vendor = "apple", windows))]
 #[test]
 fn a_refused_read_only_open_does_not_refuse_a_compaction() {
-    compact_beside_refused_opens(|path| redb::ReadOnlyDatabase::open(path).map(drop));
+    compact_beside_refused_opens(|path| ronedb::ReadOnlyDatabase::open(path).map(drop));
 }
 
 /// A writable open that a read-only handle refuses is refused before it takes anything, so a
@@ -531,7 +531,7 @@ fn a_refused_read_only_open_does_not_refuse_a_compaction() {
 #[cfg(any(target_os = "linux", target_vendor = "apple", windows))]
 #[test]
 fn a_refused_writable_open_does_not_refuse_a_read_only_open() {
-    use redb::ReadOnlyDatabase;
+    use ronedb::ReadOnlyDatabase;
     use std::sync::Arc;
     use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 
@@ -574,8 +574,8 @@ fn a_refused_writable_open_does_not_refuse_a_read_only_open() {
 #[cfg(any(target_os = "linux", target_vendor = "apple", windows))]
 #[test]
 fn an_integrity_check_syncs_to_a_peers_commits() {
-    use redb::ReadableTable;
-    use redb::{ReadableDatabase, TableDefinition};
+    use ronedb::ReadableTable;
+    use ronedb::{ReadableDatabase, TableDefinition};
     const TABLE: TableDefinition<u64, u64> = TableDefinition::new("x");
 
     let tmpfile = tempfile::NamedTempFile::new().unwrap();
@@ -625,8 +625,8 @@ fn an_integrity_check_syncs_to_a_peers_commits() {
 #[cfg(any(target_os = "linux", target_vendor = "apple", windows))]
 #[test]
 fn a_corrupt_primary_is_not_repaired_from_under_a_peers_read() {
-    use redb::ReadableTable;
-    use redb::{ReadableDatabase, TableDefinition};
+    use ronedb::ReadableTable;
+    use ronedb::{ReadableDatabase, TableDefinition};
     use std::io::{Read, Seek, SeekFrom, Write};
     const TABLE: TableDefinition<u64, u64> = TableDefinition::new("x");
 
@@ -723,7 +723,7 @@ fn an_integrity_check_waits_for_a_peers_write_transaction() {
 #[cfg(any(target_os = "linux", target_vendor = "apple", windows))]
 mod peer_commits {
     use super::*;
-    use redb::{
+    use ronedb::{
         CompactionError, ReadableDatabase, ReadableTable, ReadableTableMetadata, TableDefinition,
         TransactionError,
     };
@@ -892,7 +892,7 @@ mod peer_commits {
         });
     }
 
-    fn check_abandoned_savepoint(abandon: impl Fn(redb::WriteTransaction)) {
+    fn check_abandoned_savepoint(abandon: impl Fn(ronedb::WriteTransaction)) {
         for advance_snapshot in [false, true] {
             let tmpfile = tempfile::NamedTempFile::new().unwrap();
             let (mut db, peer) = two_handles(tmpfile.path());
@@ -913,7 +913,7 @@ mod peer_commits {
             let mut txn = db.begin_write().unwrap();
             assert!(matches!(
                 txn.restore_savepoint(&stale),
-                Err(redb::SavepointError::InvalidSavepoint)
+                Err(ronedb::SavepointError::InvalidSavepoint)
             ));
             let replacement = txn.get_persistent_savepoint(id).unwrap();
             let another_handle = txn.get_persistent_savepoint(id).unwrap();
@@ -940,7 +940,7 @@ mod peer_commits {
             let mut txn = db.begin_write().unwrap();
             assert!(matches!(
                 txn.restore_savepoint(&replacement),
-                Err(redb::SavepointError::InvalidSavepoint)
+                Err(ronedb::SavepointError::InvalidSavepoint)
             ));
             txn.abort().unwrap();
             drop(replacement);
@@ -1128,8 +1128,8 @@ mod peer_commits {
 #[cfg(any(target_os = "linux", target_vendor = "apple", windows))]
 #[test]
 fn file_backend_custom_open_supports_shared_modes() {
-    use redb::ReadableTable;
-    use redb::{ReadableDatabase, TableDefinition};
+    use ronedb::ReadableTable;
+    use ronedb::{ReadableDatabase, TableDefinition};
 
     const TABLE: TableDefinition<u64, u64> = TableDefinition::new("x");
     for &mode in shared_modes() {
@@ -1208,7 +1208,7 @@ fn sharing_a_backend_without_locks_is_unsupported() {
 /// An unsupported lock reported as an I/O error, rather than as `BackendError::Unsupported`
 mod unsupported_io_error {
     use super::*;
-    use redb::{BackendError, StorageBackend};
+    use ronedb::{BackendError, StorageBackend};
     use std::io;
     use std::ops::Bound;
 
@@ -1357,7 +1357,7 @@ mod unsupported_io_error {
 #[cfg(any(target_os = "linux", target_vendor = "apple", windows))]
 mod failed_unlock {
     use super::*;
-    use redb::{BackendError, ReadableDatabase, StorageBackend, TableDefinition, TransactionError};
+    use ronedb::{BackendError, ReadableDatabase, StorageBackend, TableDefinition, TransactionError};
     use std::io;
     use std::ops::Bound;
     use std::sync::Arc;
@@ -1442,7 +1442,7 @@ mod failed_unlock {
         }
     }
 
-    fn write(db: &Database) -> Result<(), redb::Error> {
+    fn write(db: &Database) -> Result<(), ronedb::Error> {
         let txn = db.begin_write()?;
         {
             let mut table = txn.open_table(TABLE)?;
@@ -1510,8 +1510,8 @@ mod failed_unlock {
 #[cfg(any(target_os = "linux", target_vendor = "apple", windows))]
 mod reclamation {
     use super::*;
-    use redb::ReadableTable;
-    use redb::{ReadableDatabase, TableDefinition};
+    use ronedb::ReadableTable;
+    use ronedb::{ReadableDatabase, TableDefinition};
 
     const TABLE: TableDefinition<u64, &[u8]> = TableDefinition::new("x");
 
@@ -1578,8 +1578,8 @@ mod reclamation {
 #[cfg(any(target_os = "linux", target_vendor = "apple", windows))]
 mod compaction {
     use super::*;
-    use redb::ReadableTable;
-    use redb::{
+    use ronedb::ReadableTable;
+    use ronedb::{
         CompactionError, MultimapTableDefinition, ReadOnlyDatabase, ReadableDatabase,
         ReadableTableMetadata, TableDefinition,
     };

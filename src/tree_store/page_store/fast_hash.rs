@@ -1,4 +1,4 @@
-// The lookup tables that redb uses on hot paths, all keyed by an integer. `alloc` has no hash map,
+// The lookup tables that ronedb uses on hot paths, all keyed by an integer. `alloc` has no hash map,
 // so builds without std substitute the ordered collections. That costs O(log n) lookups, but the
 // iteration order of these tables is never observable, so nothing else changes.
 #[cfg(feature = "std")]

@@ -264,7 +264,7 @@ impl UnrepairedDatabaseHeader {
         // Recovery isn't required, so the stored layout was written by a clean shutdown and is
         // trustworthy. The file may still have been truncated or extended out from under us (e.g.
         // externally, or by a copy/backup tool). Truncation below the stored layout is always
-        // corruption -- redb shrinks the file only after writing a smaller layout.
+        // corruption -- ronedb shrinks the file only after writing a smaller layout.
         let stored_len = self.inner.layout().len();
         if file_len < stored_len {
             return Err(StorageError::Corrupted(format!(
@@ -309,7 +309,7 @@ impl UnrepairedDatabaseHeader {
         }
         let recalculated =
             DatabaseLayout::recalculate(file_len, region_header_pages, region_max_pages, page_size);
-        // redb only ever resizes the file to a length that maps exactly onto a region layout, so a
+        // ronedb only ever resizes the file to a length that maps exactly onto a region layout, so a
         // length recalculate() cannot reproduce means the file was extended or padded externally.
         // Reject it rather than letting the `layout.len() == file_len` assertion in
         // `TransactionalMemory::new` panic.
@@ -1158,7 +1158,7 @@ mod test {
         )
     }
 
-    // Re-checksums the slot, so the count is indistinguishable from one redb wrote itself
+    // Re-checksums the slot, so the count is indistinguishable from one ronedb wrote itself
     fn overwrite_root_length(path: &std::path::Path, root_offset: usize, length: u64) {
         let mut file = OpenOptions::new()
             .read(true)
@@ -1232,7 +1232,7 @@ mod test {
         );
     }
 
-    // Re-checksums the slot, so the page number is indistinguishable from one redb wrote itself
+    // Re-checksums the slot, so the page number is indistinguishable from one ronedb wrote itself
     fn overwrite_root_page_order(path: &std::path::Path, root_offset: usize, order: u8) {
         let mut file = OpenOptions::new()
             .read(true)

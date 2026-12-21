@@ -600,7 +600,7 @@ mod test {
         builder.build().unwrap().get_page_number()
     }
 
-    // A branch of one child, which redb does not build
+    // A branch of one child, which ronedb does not build
     fn single_child_branch(page_allocator: &PageAllocator, child: PageNumber) -> PageNumber {
         let tracker = PageTracker::ignore();
         let size = RawBranchBuilder::required_bytes(0, 0, u64::fixed_width());

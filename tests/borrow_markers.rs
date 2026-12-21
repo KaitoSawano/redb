@@ -21,7 +21,7 @@ const ALLOWED: &[(&str, &str)] = &[
         "src/tree_store/page_store/base.rs",
         "pub(crate) struct ScopedBorrow<'a>(PhantomData<&'a ()>);",
     ),
-    // The stable iterators keep the last-use borrow until redb 5
+    // The stable iterators keep the last-use borrow until ronedb 5
     (
         "src/table.rs",
         "pub(crate) type CompatBorrow<'a> = PhantomData<&'a ()>;",

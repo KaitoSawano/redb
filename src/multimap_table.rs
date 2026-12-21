@@ -356,11 +356,11 @@ impl<K: Key + 'static, V: Key + 'static> MultimapRange<'_, K, V> {
 /// range's last use, since the range still holds the table's pages:
 ///
 /// ```compile_fail,E0502
-/// use redb::{Database, MultimapTableDefinition, ReadableMultimapTable};
+/// use ronedb::{Database, MultimapTableDefinition, ReadableMultimapTable};
 ///
 /// const TABLE: MultimapTableDefinition<u64, u64> = MultimapTableDefinition::new("my_data");
 ///
-/// fn main() -> Result<(), redb::Error> {
+/// fn main() -> Result<(), ronedb::Error> {
 ///     # #[cfg(not(target_os = "wasi"))]
 ///     let file = tempfile::NamedTempFile::new().unwrap();
 ///     # #[cfg(target_os = "wasi")]

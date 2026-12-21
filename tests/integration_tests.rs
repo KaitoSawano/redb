@@ -1,15 +1,15 @@
 use rand::RngExt;
 use rand::prelude::SliceRandom;
-use redb::KeyRange;
-use redb::backends::{FileBackend, InMemoryBackend};
-use redb::{
+use ronedb::KeyRange;
+use ronedb::backends::{FileBackend, InMemoryBackend};
+use ronedb::{
     AccessGuard, AccessGuardMut, BackendError, Builder, CommitError, CompactionError,
     CompactionMode, Database, Durability, Key, MultimapRange, MultimapTableDefinition,
     MultimapValue, Range, ReadableDatabase, ReadableTable, ReadableTableMetadata,
     SetDurabilityError, StorageBackend, TableDefinition, TableStats, TransactionError, Value,
     WriteTransaction,
 };
-use redb::{DatabaseError, ReadableMultimapTable, SavepointError, StorageError, TableError};
+use ronedb::{DatabaseError, ReadableMultimapTable, SavepointError, StorageError, TableError};
 use std::borrow::Borrow;
 use std::fs;
 use std::io::{ErrorKind, Write};
@@ -533,7 +533,7 @@ fn file_backend_lock_bounds_preserve_endpoints() {
 #[cfg(any(target_os = "linux", target_vendor = "apple", windows))]
 #[test]
 fn file_backend_invalid_lock_bounds_leave_existing_locks_held() {
-    use redb::BackendError;
+    use ronedb::BackendError;
     use std::ops::Bound::{Excluded, Included, Unbounded};
 
     let tmpfile = create_tempfile();
@@ -760,7 +760,7 @@ fn panic_in_open_table_fails_storage() {
 // dropped. Verify that this holds even when an I/O error occurs during shutdown.
 #[test]
 fn close_called_exactly_once_on_shutdown_io_error() {
-    use redb::backends::InMemoryBackend;
+    use ronedb::backends::InMemoryBackend;
     use std::panic::{AssertUnwindSafe, catch_unwind};
     use std::sync::atomic::{AtomicI64, AtomicU64};
 
@@ -915,7 +915,7 @@ fn close_called_exactly_once_when_open_fails() {
         }
     }
 
-    // Not a redb database, so the magic number check rejects it
+    // Not a ronedb database, so the magic number check rejects it
     let close_calls = Arc::new(AtomicU64::new(0));
     let backend = CountingBackend {
         data: vec![0xAB; 4096],
@@ -4368,7 +4368,7 @@ fn compact_moves_small_pages_out_of_the_way_of_large_ones() {
 
 mod maximum_compaction {
     use super::create_tempfile;
-    use redb::{
+    use ronedb::{
         CompactionError, CompactionMode, Database, MultimapTableDefinition, ReadableDatabase,
         ReadableMultimapTable, ReadableTable, ReadableTableMetadata, TableDefinition,
     };
@@ -5135,33 +5135,33 @@ impl<K: Key + 'static, V: Value + 'static, T: ReadableTable<K, V>> ReadableTable
     fn get<'a>(
         &self,
         key: impl Borrow<K::SelfType<'a>>,
-    ) -> redb::Result<Option<AccessGuard<'_, V>>> {
+    ) -> ronedb::Result<Option<AccessGuard<'_, V>>> {
         self.inner.get(key)
     }
 
-    fn range(&self, range: impl KeyRange<K>) -> redb::Result<Range<'_, K, V>> {
+    fn range(&self, range: impl KeyRange<K>) -> ronedb::Result<Range<'_, K, V>> {
         self.inner.range(range)
     }
 
-    fn first(&self) -> redb::Result<Option<(AccessGuard<'_, K>, AccessGuard<'_, V>)>> {
+    fn first(&self) -> ronedb::Result<Option<(AccessGuard<'_, K>, AccessGuard<'_, V>)>> {
         self.inner.first()
     }
 
-    fn last(&self) -> redb::Result<Option<(AccessGuard<'_, K>, AccessGuard<'_, V>)>> {
+    fn last(&self) -> ronedb::Result<Option<(AccessGuard<'_, K>, AccessGuard<'_, V>)>> {
         self.inner.last()
     }
 
     fn lower_bound<'a>(
         &self,
         bound: std::ops::Bound<impl Borrow<K::SelfType<'a>>>,
-    ) -> redb::Result<redb::Cursor<'_, K, V>> {
+    ) -> ronedb::Result<ronedb::Cursor<'_, K, V>> {
         self.inner.lower_bound(bound)
     }
 
     fn upper_bound<'a>(
         &self,
         bound: std::ops::Bound<impl Borrow<K::SelfType<'a>>>,
-    ) -> redb::Result<redb::Cursor<'_, K, V>> {
+    ) -> ronedb::Result<ronedb::Cursor<'_, K, V>> {
         self.inner.upper_bound(bound)
     }
 }
@@ -5169,11 +5169,11 @@ impl<K: Key + 'static, V: Value + 'static, T: ReadableTable<K, V>> ReadableTable
 impl<K: Key + 'static, V: Value + 'static, T: ReadableTable<K, V>> ReadableTableMetadata
     for DelegatingTable<K, V, T>
 {
-    fn stats(&self) -> redb::Result<TableStats> {
+    fn stats(&self) -> ronedb::Result<TableStats> {
         self.inner.stats()
     }
 
-    fn len(&self) -> redb::Result<u64> {
+    fn len(&self) -> ronedb::Result<u64> {
         self.inner.len()
     }
 }
@@ -5187,11 +5187,11 @@ struct DelegatingMultimapTable<K: Key + 'static, V: Key + 'static, T: ReadableMu
 impl<K: Key + 'static, V: Key + 'static, T: ReadableMultimapTable<K, V>> ReadableMultimapTable<K, V>
     for DelegatingMultimapTable<K, V, T>
 {
-    fn get<'a>(&self, key: impl Borrow<K::SelfType<'a>>) -> redb::Result<MultimapValue<'_, V>> {
+    fn get<'a>(&self, key: impl Borrow<K::SelfType<'a>>) -> ronedb::Result<MultimapValue<'_, V>> {
         self.inner.get(key)
     }
 
-    fn range(&self, range: impl KeyRange<K>) -> redb::Result<MultimapRange<'_, K, V>> {
+    fn range(&self, range: impl KeyRange<K>) -> ronedb::Result<MultimapRange<'_, K, V>> {
         self.inner.range(range)
     }
 }
@@ -5199,11 +5199,11 @@ impl<K: Key + 'static, V: Key + 'static, T: ReadableMultimapTable<K, V>> Readabl
 impl<K: Key + 'static, V: Key + 'static, T: ReadableMultimapTable<K, V>> ReadableTableMetadata
     for DelegatingMultimapTable<K, V, T>
 {
-    fn stats(&self) -> redb::Result<TableStats> {
+    fn stats(&self) -> ronedb::Result<TableStats> {
         self.inner.stats()
     }
 
-    fn len(&self) -> redb::Result<u64> {
+    fn len(&self) -> ronedb::Result<u64> {
         self.inner.len()
     }
 }

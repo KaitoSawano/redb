@@ -227,7 +227,7 @@ impl Value for AllocatorStateKey {
         Self: 'a,
     {
         match data[0] {
-            // 0, 1, 2 were used in redb 2.x and have a different format
+            // 0, 1, 2 were used in ronedb 2.x and have a different format
             0..=2 => Self::Deprecated,
             3 => Self::Region(u32::from_le_bytes(data[1..].try_into().unwrap())),
             4 => Self::RegionTracker,
@@ -1461,11 +1461,11 @@ impl WriteTransaction {
 
     /// Enable or disable quick-repair (defaults to disabled)
     ///
-    /// By default, when reopening the database after a crash, redb needs to do a full repair.
+    /// By default, when reopening the database after a crash, ronedb needs to do a full repair.
     /// This involves walking the entire database to verify the checksums and reconstruct the
     /// allocator state, so it can be very slow if the database is large.
     ///
-    /// Alternatively, you can enable quick-repair. In this mode, redb saves the allocator state
+    /// Alternatively, you can enable quick-repair. In this mode, ronedb saves the allocator state
     /// as part of each commit (so it doesn't need to be reconstructed), and enables 2-phase commit
     /// (which guarantees that the primary commit slot is valid without needing to look at the
     /// checksums). This means commits are slower, but recovery after a crash is almost instant.

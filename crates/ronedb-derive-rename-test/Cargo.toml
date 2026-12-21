@@ -1,0 +1,15 @@
+[package]
+name = "ronedb-derive-rename-test"
+description = "Tests that ronedb-derive works when the ronedb dependency is renamed"
+version = "0.0.0"
+publish = false
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+homepage.workspace = true
+repository.workspace = true
+authors.workspace = true
+
+[dev-dependencies]
+renamed_ronedb = { package = "ronedb", path = "../.." }
+ronedb-derive = { path = "../ronedb-derive" }

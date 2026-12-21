@@ -1,16 +1,16 @@
-use redb::ReadableTable;
-use redb::{ReadableDatabase, ReadableTableMetadata};
+use ronedb::ReadableTable;
+use ronedb::{ReadableDatabase, ReadableTableMetadata};
 
 const ELEMENTS: usize = 3;
 
 // A user-defined value type whose type name deliberately collides with the built-in `u32` and
-// whose width and encoding match it. It implements both the current and the redb 2.6 `Value`
+// whose width and encoding match it. It implements both the current and the ronedb 2.6 `Value`
 // trait so the same table can be written by one version and read by the other.
 #[derive(Debug)]
 #[allow(dead_code)]
 struct CollidingUserType;
 
-impl redb::Value for CollidingUserType {
+impl ronedb::Value for CollidingUserType {
     type SelfType<'a> = u32;
     type AsBytes<'a> = [u8; 4];
 
@@ -32,8 +32,8 @@ impl redb::Value for CollidingUserType {
         value.to_le_bytes()
     }
 
-    fn type_name() -> redb::TypeName {
-        redb::TypeName::new("u32")
+    fn type_name() -> ronedb::TypeName {
+        ronedb::TypeName::new("u32")
     }
 }
 
@@ -64,12 +64,12 @@ impl redb2_6::Value for CollidingUserType {
     }
 }
 
-trait TestData: redb::Value + redb2_6::Value {
+trait TestData: ronedb::Value + redb2_6::Value {
     fn make_data_v2_6<'a>() -> [<Self as redb2_6::Value>::SelfType<'a>; ELEMENTS]
     where
         Self: 'a;
 
-    fn make_data<'a>() -> [<Self as redb::Value>::SelfType<'a>; ELEMENTS]
+    fn make_data<'a>() -> [<Self as ronedb::Value>::SelfType<'a>; ELEMENTS]
     where
         Self: 'a;
 }
@@ -79,7 +79,7 @@ impl TestData for u8 {
         [0, 1, 2]
     }
 
-    fn make_data<'a>() -> [<Self as redb::Value>::SelfType<'a>; ELEMENTS] {
+    fn make_data<'a>() -> [<Self as ronedb::Value>::SelfType<'a>; ELEMENTS] {
         [0, 1, 2]
     }
 }
@@ -89,7 +89,7 @@ impl TestData for u16 {
         [0, 1, 2]
     }
 
-    fn make_data<'a>() -> [<Self as redb::Value>::SelfType<'a>; ELEMENTS] {
+    fn make_data<'a>() -> [<Self as ronedb::Value>::SelfType<'a>; ELEMENTS] {
         [0, 1, 2]
     }
 }
@@ -99,7 +99,7 @@ impl TestData for u32 {
         [0, 1, 2]
     }
 
-    fn make_data<'a>() -> [<Self as redb::Value>::SelfType<'a>; ELEMENTS] {
+    fn make_data<'a>() -> [<Self as ronedb::Value>::SelfType<'a>; ELEMENTS] {
         [0, 1, 2]
     }
 }
@@ -109,7 +109,7 @@ impl TestData for u64 {
         [0, 1, 2]
     }
 
-    fn make_data<'a>() -> [<Self as redb::Value>::SelfType<'a>; ELEMENTS] {
+    fn make_data<'a>() -> [<Self as ronedb::Value>::SelfType<'a>; ELEMENTS] {
         [0, 1, 2]
     }
 }
@@ -119,7 +119,7 @@ impl TestData for u128 {
         [0, 1, 2]
     }
 
-    fn make_data<'a>() -> [<Self as redb::Value>::SelfType<'a>; ELEMENTS] {
+    fn make_data<'a>() -> [<Self as ronedb::Value>::SelfType<'a>; ELEMENTS] {
         [0, 1, 2]
     }
 }
@@ -129,7 +129,7 @@ impl TestData for i8 {
         [-1, 1, 2]
     }
 
-    fn make_data<'a>() -> [<Self as redb::Value>::SelfType<'a>; ELEMENTS] {
+    fn make_data<'a>() -> [<Self as ronedb::Value>::SelfType<'a>; ELEMENTS] {
         [-1, 1, 2]
     }
 }
@@ -139,7 +139,7 @@ impl TestData for i16 {
         [-1, 1, 2]
     }
 
-    fn make_data<'a>() -> [<Self as redb::Value>::SelfType<'a>; ELEMENTS] {
+    fn make_data<'a>() -> [<Self as ronedb::Value>::SelfType<'a>; ELEMENTS] {
         [-1, 1, 2]
     }
 }
@@ -149,7 +149,7 @@ impl TestData for i32 {
         [-1, 1, 2]
     }
 
-    fn make_data<'a>() -> [<Self as redb::Value>::SelfType<'a>; ELEMENTS] {
+    fn make_data<'a>() -> [<Self as ronedb::Value>::SelfType<'a>; ELEMENTS] {
         [-1, 1, 2]
     }
 }
@@ -159,7 +159,7 @@ impl TestData for i64 {
         [-1, 1, 2]
     }
 
-    fn make_data<'a>() -> [<Self as redb::Value>::SelfType<'a>; ELEMENTS] {
+    fn make_data<'a>() -> [<Self as ronedb::Value>::SelfType<'a>; ELEMENTS] {
         [-1, 1, 2]
     }
 }
@@ -169,7 +169,7 @@ impl TestData for i128 {
         [-1, 1, 2]
     }
 
-    fn make_data<'a>() -> [<Self as redb::Value>::SelfType<'a>; ELEMENTS] {
+    fn make_data<'a>() -> [<Self as ronedb::Value>::SelfType<'a>; ELEMENTS] {
         [-1, 1, 2]
     }
 }
@@ -179,7 +179,7 @@ impl TestData for f32 {
         [f32::NAN, f32::INFINITY, f32::MIN_POSITIVE]
     }
 
-    fn make_data<'a>() -> [<Self as redb::Value>::SelfType<'a>; ELEMENTS] {
+    fn make_data<'a>() -> [<Self as ronedb::Value>::SelfType<'a>; ELEMENTS] {
         [f32::NAN, f32::INFINITY, f32::MIN_POSITIVE]
     }
 }
@@ -189,7 +189,7 @@ impl TestData for f64 {
         [f64::MIN, f64::NEG_INFINITY, f64::MAX]
     }
 
-    fn make_data<'a>() -> [<Self as redb::Value>::SelfType<'a>; ELEMENTS] {
+    fn make_data<'a>() -> [<Self as ronedb::Value>::SelfType<'a>; ELEMENTS] {
         [f64::MIN, f64::NEG_INFINITY, f64::MAX]
     }
 }
@@ -199,7 +199,7 @@ impl TestData for () {
         [(), (), ()]
     }
 
-    fn make_data<'a>() -> [<Self as redb::Value>::SelfType<'a>; ELEMENTS] {
+    fn make_data<'a>() -> [<Self as ronedb::Value>::SelfType<'a>; ELEMENTS] {
         [(), (), ()]
     }
 }
@@ -209,7 +209,7 @@ impl TestData for &'static str {
         ["hello", "world1", "hi"]
     }
 
-    fn make_data<'a>() -> [<Self as redb::Value>::SelfType<'a>; ELEMENTS] {
+    fn make_data<'a>() -> [<Self as ronedb::Value>::SelfType<'a>; ELEMENTS] {
         ["hello", "world1", "hi"]
     }
 }
@@ -219,7 +219,7 @@ impl TestData for &'static [u8] {
         [b"test", b"bytes", b"now"]
     }
 
-    fn make_data<'a>() -> [<Self as redb::Value>::SelfType<'a>; ELEMENTS] {
+    fn make_data<'a>() -> [<Self as ronedb::Value>::SelfType<'a>; ELEMENTS] {
         [b"test", b"bytes", b"now"]
     }
 }
@@ -229,7 +229,7 @@ impl TestData for &'static [u8; 5] {
         [b"test1", b"bytes", b"now12"]
     }
 
-    fn make_data<'a>() -> [<Self as redb::Value>::SelfType<'a>; ELEMENTS] {
+    fn make_data<'a>() -> [<Self as ronedb::Value>::SelfType<'a>; ELEMENTS] {
         [b"test1", b"bytes", b"now12"]
     }
 }
@@ -246,7 +246,7 @@ impl TestData for [&str; 3] {
         ]
     }
 
-    fn make_data<'a>() -> [<Self as redb::Value>::SelfType<'a>; ELEMENTS]
+    fn make_data<'a>() -> [<Self as ronedb::Value>::SelfType<'a>; ELEMENTS]
     where
         Self: 'a,
     {
@@ -263,7 +263,7 @@ impl TestData for [u128; 3] {
         [[1, 2, 3], [3, 2, 1], [300, 200, 100]]
     }
 
-    fn make_data<'a>() -> [<Self as redb::Value>::SelfType<'a>; ELEMENTS] {
+    fn make_data<'a>() -> [<Self as ronedb::Value>::SelfType<'a>; ELEMENTS] {
         [[1, 2, 3], [3, 2, 1], [300, 200, 100]]
     }
 }
@@ -280,7 +280,7 @@ impl TestData for Vec<&str> {
         ]
     }
 
-    fn make_data<'a>() -> [<Self as redb::Value>::SelfType<'a>; ELEMENTS]
+    fn make_data<'a>() -> [<Self as ronedb::Value>::SelfType<'a>; ELEMENTS]
     where
         Self: 'a,
     {
@@ -297,7 +297,7 @@ impl TestData for Option<u64> {
         [None, Some(0), Some(7)]
     }
 
-    fn make_data<'a>() -> [<Self as redb::Value>::SelfType<'a>; ELEMENTS] {
+    fn make_data<'a>() -> [<Self as ronedb::Value>::SelfType<'a>; ELEMENTS] {
         [None, Some(0), Some(7)]
     }
 }
@@ -307,7 +307,7 @@ impl TestData for (u64, &'static str) {
         [(0, "hi"), (1, "bye"), (2, "byte")]
     }
 
-    fn make_data<'a>() -> [<Self as redb::Value>::SelfType<'a>; ELEMENTS] {
+    fn make_data<'a>() -> [<Self as ronedb::Value>::SelfType<'a>; ELEMENTS] {
         [(0, "hi"), (1, "bye"), (2, "byte")]
     }
 }
@@ -317,7 +317,7 @@ impl TestData for (u64, u32) {
         [(0, 3), (1, 4), (2, 5)]
     }
 
-    fn make_data<'a>() -> [<Self as redb::Value>::SelfType<'a>; ELEMENTS] {
+    fn make_data<'a>() -> [<Self as ronedb::Value>::SelfType<'a>; ELEMENTS] {
         [(0, 3), (1, 4), (2, 5)]
     }
 }
@@ -330,7 +330,7 @@ fn create_tempfile() -> tempfile::NamedTempFile {
     }
 }
 
-fn test_helper<K: TestData + redb::Key + redb2_6::Key + 'static, V: TestData + 'static>() {
+fn test_helper<K: TestData + ronedb::Key + redb2_6::Key + 'static, V: TestData + 'static>() {
     {
         let tmpfile = create_tempfile();
         let db = redb2_6::Database::builder()
@@ -350,17 +350,17 @@ fn test_helper<K: TestData + redb::Key + redb2_6::Key + 'static, V: TestData + '
         write_txn.commit().unwrap();
         drop(db);
 
-        let db = redb::Database::open(tmpfile.path()).unwrap();
+        let db = ronedb::Database::open(tmpfile.path()).unwrap();
         let read_txn = db.begin_read().unwrap();
-        let table_def: redb::TableDefinition<K, V> = redb::TableDefinition::new("table");
+        let table_def: ronedb::TableDefinition<K, V> = ronedb::TableDefinition::new("table");
         let table = read_txn.open_table(table_def).unwrap();
         assert_eq!(table.len().unwrap(), ELEMENTS as u64);
         for i in 0..ELEMENTS {
             let result = table.get(&K::make_data()[i]).unwrap().unwrap();
             let value = result.value();
-            let bytes = <V as redb::Value>::as_bytes(&value);
+            let bytes = <V as ronedb::Value>::as_bytes(&value);
             let expected = &V::make_data()[i];
-            let expected_bytes = <V as redb::Value>::as_bytes(expected);
+            let expected_bytes = <V as ronedb::Value>::as_bytes(expected);
             assert_eq!(bytes.as_ref(), expected_bytes.as_ref());
         }
     }
@@ -400,12 +400,12 @@ fn mixed_width() {
     test_helper::<&[u8; 5], &str>();
 }
 
-// Invariant: a persistent savepoint created by redb 2.6 (file format v3) must remain fully
+// Invariant: a persistent savepoint created by ronedb 2.6 (file format v3) must remain fully
 // usable in the current version: restoring and deleting it must leave the allocated-pages
 // bookkeeping referencing only allocated pages, so check_integrity() reports a clean database.
 #[test]
 fn restore_and_delete_redb2_6_persistent_savepoint() {
-    let table_def: redb::TableDefinition<u64, &[u8]> = redb::TableDefinition::new("table");
+    let table_def: ronedb::TableDefinition<u64, &[u8]> = ronedb::TableDefinition::new("table");
     let table_def_26: redb2_6::TableDefinition<u64, &[u8]> = redb2_6::TableDefinition::new("table");
     fn value_for(i: u64, len: usize) -> Vec<u8> {
         vec![(i % 250) as u8 + 1; len]
@@ -431,7 +431,7 @@ fn restore_and_delete_redb2_6_persistent_savepoint() {
         savepoint_id = txn.persistent_savepoint().unwrap();
         txn.commit().unwrap();
 
-        // Modify the data after the savepoint (still in redb 2.6)
+        // Modify the data after the savepoint (still in ronedb 2.6)
         let txn = db.begin_write().unwrap();
         {
             let mut table = txn.open_table(table_def_26).unwrap();
@@ -445,7 +445,7 @@ fn restore_and_delete_redb2_6_persistent_savepoint() {
         txn.commit().unwrap();
     }
 
-    let mut db = redb::Database::open(tmpfile.path()).unwrap();
+    let mut db = ronedb::Database::open(tmpfile.path()).unwrap();
     let ids: Vec<u64> = {
         let txn = db.begin_write().unwrap();
         let ids = txn.list_persistent_savepoints().unwrap().collect();
@@ -478,7 +478,7 @@ fn restore_and_delete_redb2_6_persistent_savepoint() {
     }
 }
 
-// A composite (`Option<T>`) of a user-defined type written by redb 2.6 stored its type name with
+// A composite (`Option<T>`) of a user-defined type written by ronedb 2.6 stored its type name with
 // the `Internal` classification. The current version bubbles the inner user-defined classification
 // up to the composite, so opening such a table must succeed via the legacy `Internal` spelling.
 #[test]
@@ -500,9 +500,9 @@ fn composite_of_user_type_created_by_redb2_6_still_opens() {
         txn.commit().unwrap();
     }
 
-    let db = redb::Database::open(tmpfile.path()).unwrap();
-    let def: redb::TableDefinition<u64, Option<CollidingUserType>> =
-        redb::TableDefinition::new("table");
+    let db = ronedb::Database::open(tmpfile.path()).unwrap();
+    let def: ronedb::TableDefinition<u64, Option<CollidingUserType>> =
+        ronedb::TableDefinition::new("table");
     let txn = db.begin_read().unwrap();
     let table = txn.open_table(def).unwrap();
     assert_eq!(table.len().unwrap(), 2);
@@ -510,8 +510,8 @@ fn composite_of_user_type_created_by_redb2_6_still_opens() {
     assert_eq!(table.get(&2u64).unwrap().unwrap().value(), None);
 }
 
-// redb 2.6 wrote `Option<u32>` and `Option<user "u32">` with the same stored type name:
-// `Internal + Option<u32>`. Current redb accepts that legacy spelling for built-in composites so
+// ronedb 2.6 wrote `Option<u32>` and `Option<user "u32">` with the same stored type name:
+// `Internal + Option<u32>`. Current ronedb accepts that legacy spelling for built-in composites so
 // old built-in tables remain readable, which means this already-ambiguous legacy table also opens
 // under the built-in spelling.
 #[test]
@@ -533,8 +533,8 @@ fn legacy_colliding_user_composite_can_still_open_as_builtin() {
         txn.commit().unwrap();
     }
 
-    let db = redb::Database::open(tmpfile.path()).unwrap();
-    let def: redb::TableDefinition<u64, Option<u32>> = redb::TableDefinition::new("table");
+    let db = ronedb::Database::open(tmpfile.path()).unwrap();
+    let def: ronedb::TableDefinition<u64, Option<u32>> = ronedb::TableDefinition::new("table");
     let txn = db.begin_read().unwrap();
     let table = txn.open_table(def).unwrap();
     assert_eq!(table.len().unwrap(), 2);
@@ -548,10 +548,10 @@ fn legacy_colliding_user_composite_can_still_open_as_builtin() {
 #[test]
 fn composite_of_user_type_does_not_alias_builtin() {
     let tmpfile = create_tempfile();
-    let db = redb::Database::create(tmpfile.path()).unwrap();
+    let db = ronedb::Database::create(tmpfile.path()).unwrap();
     {
-        let def: redb::TableDefinition<u64, Option<CollidingUserType>> =
-            redb::TableDefinition::new("table");
+        let def: ronedb::TableDefinition<u64, Option<CollidingUserType>> =
+            ronedb::TableDefinition::new("table");
         let txn = db.begin_write().unwrap();
         {
             let mut table = txn.open_table(def).unwrap();
@@ -560,11 +560,11 @@ fn composite_of_user_type_does_not_alias_builtin() {
         txn.commit().unwrap();
     }
 
-    let builtin_def: redb::TableDefinition<u64, Option<u32>> = redb::TableDefinition::new("table");
+    let builtin_def: ronedb::TableDefinition<u64, Option<u32>> = ronedb::TableDefinition::new("table");
     let txn = db.begin_write().unwrap();
     assert!(matches!(
         txn.open_table(builtin_def),
-        Err(redb::TableError::TableTypeMismatch { .. })
+        Err(ronedb::TableError::TableTypeMismatch { .. })
     ));
     txn.abort().unwrap();
 }
@@ -574,9 +574,9 @@ fn composite_of_user_type_does_not_alias_builtin() {
 #[test]
 fn builtin_composite_does_not_alias_user_type() {
     let tmpfile = create_tempfile();
-    let db = redb::Database::create(tmpfile.path()).unwrap();
+    let db = ronedb::Database::create(tmpfile.path()).unwrap();
     {
-        let def: redb::TableDefinition<u64, Option<u32>> = redb::TableDefinition::new("table");
+        let def: ronedb::TableDefinition<u64, Option<u32>> = ronedb::TableDefinition::new("table");
         let txn = db.begin_write().unwrap();
         {
             let mut table = txn.open_table(def).unwrap();
@@ -585,12 +585,12 @@ fn builtin_composite_does_not_alias_user_type() {
         txn.commit().unwrap();
     }
 
-    let user_def: redb::TableDefinition<u64, Option<CollidingUserType>> =
-        redb::TableDefinition::new("table");
+    let user_def: ronedb::TableDefinition<u64, Option<CollidingUserType>> =
+        ronedb::TableDefinition::new("table");
     let txn = db.begin_write().unwrap();
     assert!(matches!(
         txn.open_table(user_def),
-        Err(redb::TableError::TableTypeMismatch { .. })
+        Err(ronedb::TableError::TableTypeMismatch { .. })
     ));
     txn.abort().unwrap();
 }

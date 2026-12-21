@@ -15,11 +15,11 @@
     clippy::unreadable_literal
 )]
 
-//! # redb
+//! # ronedb
 //!
 //! A simple, portable, high-performance, ACID, embedded key-value store.
 //!
-//! redb is written in pure Rust and is loosely inspired by [lmdb][lmdb]. Data is stored in a collection
+//! ronedb is written in pure Rust and is loosely inspired by [lmdb][lmdb]. Data is stored in a collection
 //! of copy-on-write B+trees. For more details, see the [design doc][design].
 //!
 //! # Features
@@ -34,7 +34,7 @@
 //! # Example
 //!
 //! ```
-//! use redb::{Database, Error, ReadableDatabase, ReadableTable, TableDefinition};
+//! use ronedb::{Database, Error, ReadableDatabase, ReadableTable, TableDefinition};
 //!
 //! const TABLE: TableDefinition<&str, u64> = TableDefinition::new("my_data");
 //!
@@ -61,13 +61,13 @@
 //!
 //! # Crate features
 //!
-//! - `std`: enabled by default. Disable it to build redb as a `no_std` crate; see the README for
+//! - `std`: enabled by default. Disable it to build ronedb as a `no_std` crate; see the README for
 //!   what that mode requires and leaves out.
 //!
 //! [lmdb]: https://www.lmdb.tech/doc/
 //! [design]: https://github.com/cberner/redb/blob/master/docs/design.md
 
-// Everything redb uses beyond core comes through `alloc`, a subset of std, so this is a no-op for
+// Everything ronedb uses beyond core comes through `alloc`, a subset of std, so this is a no-op for
 // std builds.
 extern crate alloc;
 
@@ -115,12 +115,12 @@ mod tree_store;
 mod tuple_types;
 mod types;
 
-// core cannot tell whether the current thread is unwinding, and redb's Drop impls consult that in
+// core cannot tell whether the current thread is unwinding, and ronedb's Drop impls consult that in
 // opposite ways, so neither constant is safe to assume. Restricted to panic = "abort" instead,
 // where nothing unwinds and panicking() below is vacuously correct.
 #[cfg(all(not(feature = "std"), panic = "unwind"))]
 compile_error!(
-    "redb is being built without the standard library, because its \"std\" feature is disabled \
+    "ronedb is being built without the standard library, because its \"std\" feature is disabled \
      (for example by `default-features = false`). Enable the \"std\" feature, or set \
      panic = \"abort\" to build without it. Tests always unwind, so to test on the host, enable \
      \"std\" there, for example through a dev-dependency."

@@ -1,4 +1,4 @@
-//! Types that open the tables written before redb 5.0, when the built-in types had no niche
+//! Types that open the tables written before ronedb 5.0, when the built-in types had no niche
 
 use crate::{Key, TypeName, Value};
 use alloc::borrow::Cow;
@@ -12,16 +12,16 @@ use core::marker::PhantomData;
 /// `Option<Legacy<T>>`, at any depth of nesting, and yields plain `Option<T>` values; migrate it by
 /// copying it into a table of `Option<T>`.
 ///
-/// From redb 5.0 on, `&str` declares a niche, so a table of `Option<&str>` written by an earlier
+/// From ronedb 5.0 on, `&str` declares a niche, so a table of `Option<&str>` written by an earlier
 /// version opens as `Option<Legacy<&str>>`:
 ///
 /// ```rust
-/// use redb::{Database, Legacy, ReadableTable, TableDefinition};
+/// use ronedb::{Database, Legacy, ReadableTable, TableDefinition};
 /// # use tempfile::NamedTempFile;
 /// const OLD: TableDefinition<u64, Option<Legacy<&str>>> = TableDefinition::new("names");
 /// const NEW: TableDefinition<u64, Option<&str>> = TableDefinition::new("names_v2");
 ///
-/// # fn main() -> Result<(), redb::Error> {
+/// # fn main() -> Result<(), ronedb::Error> {
 /// # #[cfg(not(target_os = "wasi"))]
 /// # let tmpfile = NamedTempFile::new().unwrap();
 /// # #[cfg(target_os = "wasi")]

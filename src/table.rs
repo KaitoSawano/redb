@@ -312,7 +312,7 @@ impl<'txn, K: Key + 'static, V: Value + 'static> Table<'txn, K, V> {
     ///
     /// ```rust
     /// use std::ops::Bound;
-    /// use redb::{Database, Error, ReadableTableMetadata, TableDefinition};
+    /// use ronedb::{Database, Error, ReadableTableMetadata, TableDefinition};
     /// # use tempfile::NamedTempFile;
     /// const TABLE: TableDefinition<u64, u64> = TableDefinition::new("my_data");
     ///
@@ -537,7 +537,7 @@ pub trait ReadableTable<K: Key + 'static, V: Value + 'static>: ReadableTableMeta
     ///
     /// Usage:
     /// ```rust
-    /// use redb::*;
+    /// use ronedb::*;
     /// # use tempfile::NamedTempFile;
     /// const TABLE: TableDefinition<&str, u64> = TableDefinition::new("my_data");
     ///
@@ -921,11 +921,11 @@ impl<K: Key + 'static, V: Value + 'static> Range<'_, K, V> {
 /// use, since the range still holds the table's pages:
 ///
 /// ```compile_fail,E0502
-/// use redb::{Database, ReadableTable, TableDefinition};
+/// use ronedb::{Database, ReadableTable, TableDefinition};
 ///
 /// const TABLE: TableDefinition<u64, u64> = TableDefinition::new("my_data");
 ///
-/// fn main() -> Result<(), redb::Error> {
+/// fn main() -> Result<(), ronedb::Error> {
 ///     # #[cfg(not(target_os = "wasi"))]
 ///     let file = tempfile::NamedTempFile::new().unwrap();
 ///     # #[cfg(target_os = "wasi")]
@@ -1047,9 +1047,9 @@ impl<K: Key + 'static, V: Value + 'static> DoubleEndedIterator for OwnedRange<K,
 /// A view into a single entry in a [`Table`], which may either be vacant or occupied.
 ///
 /// This `enum` is constructed from the [`entry`] method on [`Table`], and mirrors
-/// [`btree_map::Entry`] as closely as the redb data model allows.
+/// [`btree_map::Entry`] as closely as the ronedb data model allows.
 ///
-/// Unlike the in-memory `BTreeMap`, redb values are stored serialized, so methods that
+/// Unlike the in-memory `BTreeMap`, ronedb values are stored serialized, so methods that
 /// produce a "reference to the value" return an [`AccessGuardMut`] instead of `&mut V`.
 ///
 /// [`entry`]: Table::entry
@@ -1287,11 +1287,11 @@ impl<K: Key + 'static, V: Value + 'static> Cursor<'_, K, V> {
 ///
 /// ```compile_fail,E0502
 /// use std::ops::Bound;
-/// use redb::{Database, ReadableTable, TableDefinition};
+/// use ronedb::{Database, ReadableTable, TableDefinition};
 ///
 /// const TABLE: TableDefinition<u64, u64> = TableDefinition::new("my_data");
 ///
-/// fn main() -> Result<(), redb::Error> {
+/// fn main() -> Result<(), ronedb::Error> {
 ///     # #[cfg(not(target_os = "wasi"))]
 ///     let file = tempfile::NamedTempFile::new().unwrap();
 ///     # #[cfg(target_os = "wasi")]
@@ -1364,7 +1364,7 @@ impl<'a, K: Key + 'static, V: Value + 'static> Cursor<'a, K, V> {
 ///
 /// Cursors are constructed with [`Table::lower_bound_mut`] and
 /// [`Table::upper_bound_mut`], and mirror the nightly
-/// [`btree_map::CursorMut`] as closely as the redb data
+/// [`btree_map::CursorMut`] as closely as the ronedb data
 /// model allows: values are stored serialized, so inspecting the entries
 /// around the gap returns [`AccessGuard`]s instead of references, and every
 /// operation can report a storage error.

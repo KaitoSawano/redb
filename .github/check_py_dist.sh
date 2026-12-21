@@ -2,20 +2,20 @@
 # Usage: check_py_dist.sh DIR
 #
 # Fails unless DIR holds exactly the 5 wheels and the sdist for the version in
-# crates/redb-python/Cargo.toml, and none of them are corrupt.
+# crates/ronedb-python/Cargo.toml, and none of them are corrupt.
 # Run from the repository root.
 set -euo pipefail
 shopt -s nullglob
 
 dir="$1"
-version=$(sed -n 's/^version = "\(.*\)"$/\1/p' crates/redb-python/Cargo.toml | head -n 1)
+version=$(sed -n 's/^version = "\(.*\)"$/\1/p' crates/ronedb-python/Cargo.toml | head -n 1)
 expected=(
-    "redb-$version-*manylinux_2_17_x86_64*.whl"
-    "redb-$version-*manylinux_2_17_aarch64*.whl"
-    "redb-$version-*-macosx_*_x86_64.whl"
-    "redb-$version-*-macosx_*_arm64.whl"
-    "redb-$version-*-win_amd64.whl"
-    "redb-$version.tar.gz"
+    "ronedb-$version-*manylinux_2_17_x86_64*.whl"
+    "ronedb-$version-*manylinux_2_17_aarch64*.whl"
+    "ronedb-$version-*-macosx_*_x86_64.whl"
+    "ronedb-$version-*-macosx_*_arm64.whl"
+    "ronedb-$version-*-win_amd64.whl"
+    "ronedb-$version.tar.gz"
 )
 
 for pattern in "${expected[@]}"; do
@@ -41,10 +41,10 @@ for wheel in "$dir"/*.whl; do
     fi
 done
 
-if ! tar -tzf "$dir/redb-$version.tar.gz" > /dev/null 2>&1; then
-    echo "Corrupt sdist: $dir/redb-$version.tar.gz" >&2
+if ! tar -tzf "$dir/ronedb-$version.tar.gz" > /dev/null 2>&1; then
+    echo "Corrupt sdist: $dir/ronedb-$version.tar.gz" >&2
     exit 1
 fi
 
 ls -l "$dir"
-echo "OK: $dir has all release files for redb $version"
+echo "OK: $dir has all release files for ronedb $version"

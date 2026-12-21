@@ -1,11 +1,11 @@
 // Tables of `Option<&str>`, `Option<String>`, `Option<bool>`, and `Option<char>` written by
-// redb 2.6, before the types declared a niche, are opened through the legacy type
+// ronedb 2.6, before the types declared a niche, are opened through the legacy type
 
-use redb::{Database, Legacy, ReadableDatabase, ReadableTable, TableDefinition, TableError};
+use ronedb::{Database, Legacy, ReadableDatabase, ReadableTable, TableDefinition, TableError};
 
 const NUM_ENTRIES: u64 = 1_000;
 
-// The tables as redb 2.6 wrote them
+// The tables as ronedb 2.6 wrote them
 const V26_VALUES: redb2_6::TableDefinition<u64, Option<&str>> =
     redb2_6::TableDefinition::new("values");
 const V26_KEYS: redb2_6::TableDefinition<Option<&str>, u64> = redb2_6::TableDefinition::new("keys");

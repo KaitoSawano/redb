@@ -1,4 +1,4 @@
-use redb::{
+use ronedb::{
     Database, MultimapTableDefinition, ReadableDatabase, ReadableMultimapTable,
     ReadableTableMetadata, TableError, TransactionError,
 };
@@ -751,7 +751,7 @@ fn read_only_range_entries_keep_transaction_alive() {
 #[test]
 #[cfg(not(target_os = "wasi"))]
 fn a_panic_in_insert_or_remove_poisons_the_transaction() {
-    use redb::{CommitError, Key, MultimapTable, TypeName, Value};
+    use ronedb::{CommitError, Key, MultimapTable, TypeName, Value};
     use std::cmp::Ordering;
     use std::panic::{AssertUnwindSafe, catch_unwind};
     use std::sync::atomic::{AtomicI64, AtomicU64, Ordering as AtomicOrdering};

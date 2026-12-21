@@ -130,9 +130,9 @@ pub enum StorageError {
 }
 
 impl StorageError {
-    // For checks that no file redb wrote can fail. Debug builds panic, so a test gets a backtrace to
+    // For checks that no file ronedb wrote can fail. Debug builds panic, so a test gets a backtrace to
     // the site; release builds return Corrupted. Never use it for an error that is meant to be
-    // returned and handled. Fuzz builds feed redb corrupt files on purpose, so they return the error
+    // returned and handled. Fuzz builds feed ronedb corrupt files on purpose, so they return the error
     // as release builds do.
     #[cold]
     #[track_caller]
@@ -142,7 +142,7 @@ impl StorageError {
         Self::Corrupted(message.to_string())
     }
 
-    // The storage does not hold a redb database. With std, an I/O error of kind InvalidData, as
+    // The storage does not hold a ronedb database. With std, an I/O error of kind InvalidData, as
     // open() and create() have reported it since 2.4. Without std, Corrupted, so that it is not
     // mistaken for a failure of the backend
     pub(crate) fn not_a_database(message: &'static str) -> Self {
@@ -330,7 +330,7 @@ impl TableError {
         }))
     }
 
-    // The alignment is not reported, since redb supports no alignment but 1
+    // The alignment is not reported, since ronedb supports no alignment but 1
     pub(crate) fn type_definition_changed(name: TypeName, width: Option<usize>) -> Self {
         Self::TypeDefinitionChanged(Box::new(TypeDefinitionInfo { name, width }))
     }
@@ -460,7 +460,7 @@ impl core::error::Error for TableError {}
 pub enum DatabaseError {
     /// The Database is already open. Cannot acquire lock.
     DatabaseAlreadyOpen,
-    /// Another process has the database open with a version of redb that implements a different
+    /// Another process has the database open with a version of ronedb that implements a different
     /// generation of the multi-process locking protocol
     LockProtocolMismatch,
     /// [`crate::RepairSession::abort`] was called or repair was aborted for another reason (such as the database being read-only).
@@ -532,7 +532,7 @@ impl Display for DatabaseError {
             DatabaseError::LockProtocolMismatch => {
                 write!(
                     f,
-                    "Database already open by a process whose version of redb implements a different multi-process locking protocol."
+                    "Database already open by a process whose version of ronedb implements a different multi-process locking protocol."
                 )
             }
             DatabaseError::TransactionInProgress => {
@@ -865,7 +865,7 @@ impl core::error::Error for CursorError {}
 pub enum Error {
     /// The Database is already open. Cannot acquire lock.
     DatabaseAlreadyOpen,
-    /// Another process has the database open with a version of redb that implements a different
+    /// Another process has the database open with a version of ronedb that implements a different
     /// generation of the multi-process locking protocol
     LockProtocolMismatch,
     /// This savepoint is invalid or cannot be created.
@@ -1021,7 +1021,7 @@ impl Display for Error {
             Error::LockProtocolMismatch => {
                 write!(
                     f,
-                    "Database already open by a process whose version of redb implements a different multi-process locking protocol."
+                    "Database already open by a process whose version of ronedb implements a different multi-process locking protocol."
                 )
             }
             Error::RepairAborted => {

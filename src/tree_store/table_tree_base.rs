@@ -162,7 +162,7 @@ impl InternalTableDefinition {
 
         let stored_key = self.private_key_type();
         let stored_value = self.private_value_type();
-        // Accept the current type name, or the spelling an older redb version may have stored for
+        // Accept the current type name, or the spelling an older ronedb version may have stored for
         // the same type (see `TypeName::matches_legacy`).
         let expected_key = K::type_name();
         let expected_value = V::type_name();

@@ -1,9 +1,9 @@
 use rand::random;
 #[cfg(not(target_os = "wasi"))]
-use redb::CommitError;
-use redb::DatabaseError;
-use redb::backends::{FileBackend, InMemoryBackend};
-use redb::{
+use ronedb::CommitError;
+use ronedb::DatabaseError;
+use ronedb::backends::{FileBackend, InMemoryBackend};
+use ronedb::{
     BackendError, Database, Key, MultimapTableDefinition, MultimapTableHandle, OwnedRange,
     ReadOnlyDatabase, ReadableDatabase, ReadableTable, ReadableTableMetadata, StorageBackend,
     StorageError, TableDefinition, TableError, TableHandle, TransactionError, TypeName, Value,
@@ -220,7 +220,7 @@ fn read_only_file_refuses_recovery_without_modifying_bytes() {
 
     assert!(matches!(
         Database::builder().open_read_only_with_backend(file_backend(file)),
-        Err(redb::DatabaseError::RepairAborted)
+        Err(ronedb::DatabaseError::RepairAborted)
     ));
     assert_eq!(std::fs::read(tmpfile.path()).unwrap(), before);
 }
@@ -1348,7 +1348,7 @@ fn list_tables() {
 // Test that these signatures compile
 fn tuple_type_function_lifetime() {
     #[allow(dead_code)]
-    fn insert_inferred_lifetime(table: &mut redb::Table<(&str, u8), u64>) {
+    fn insert_inferred_lifetime(table: &mut ronedb::Table<(&str, u8), u64>) {
         table
             .insert(&(String::from("hello").as_str(), 8), &1)
             .unwrap();
@@ -1356,7 +1356,7 @@ fn tuple_type_function_lifetime() {
 
     #[allow(dead_code)]
     #[allow(clippy::needless_lifetimes)]
-    fn insert_explicit_lifetime<'a>(table: &mut redb::Table<(&'a str, u8), u64>) {
+    fn insert_explicit_lifetime<'a>(table: &mut ronedb::Table<(&'a str, u8), u64>) {
         table
             .insert(&(String::from("hello").as_str(), 8), &1)
             .unwrap();
@@ -1924,7 +1924,7 @@ fn insert_reserve() {
 #[cfg(not(target_os = "wasi"))]
 #[test]
 fn wrong_fixed_width_panics_before_writing() {
-    use redb::{Entry, MutInPlaceValue, ReadableMultimapTable};
+    use ronedb::{Entry, MutInPlaceValue, ReadableMultimapTable};
 
     // Claims a fixed width of 8, but encodes as the given bytes, whatever their length
     #[derive(Debug)]
@@ -2253,7 +2253,7 @@ fn get_mut_growth_with_variable_keys_and_abort() {
 
 #[test]
 fn entry_or_insert() {
-    use redb::Entry;
+    use ronedb::Entry;
 
     let tmpfile = create_tempfile();
     let db = Database::create(tmpfile.path()).unwrap();
@@ -2413,7 +2413,7 @@ fn entry_guard_outlives_key() {
 #[test]
 fn entry_in_generic_code() {
     fn count<'k, K: Key + 'static>(
-        table: &mut redb::Table<K, u64>,
+        table: &mut ronedb::Table<K, u64>,
         keys: impl IntoIterator<Item = K::SelfType<'k>>,
     ) {
         for key in keys {
@@ -2528,7 +2528,7 @@ fn entry_and_modify() {
 
 #[test]
 fn entry_occupied_methods() {
-    use redb::Entry;
+    use ronedb::Entry;
 
     let tmpfile = create_tempfile();
     let db = Database::create(tmpfile.path()).unwrap();
@@ -2604,7 +2604,7 @@ fn entry_occupied_methods() {
 
 #[test]
 fn entry_vacant_into_key() {
-    use redb::Entry;
+    use ronedb::Entry;
 
     let tmpfile = create_tempfile();
     let db = Database::create(tmpfile.path()).unwrap();
@@ -5007,7 +5007,7 @@ fn u8_array_serialization() {
 
 #[test]
 fn multi_table_commit_writes_are_deterministic() {
-    use redb::StorageBackend;
+    use ronedb::StorageBackend;
     use std::sync::{Arc, Mutex};
 
     #[derive(Debug, PartialEq)]

@@ -1,4 +1,4 @@
-use redb::{
+use ronedb::{
     Database, Error, Key, ReadableTable, Table, TableDefinition, TableHandle, Value,
     WriteTransaction,
 };
@@ -16,7 +16,7 @@ struct SpecialValuesDb {
 impl SpecialValuesDb {
     fn new() -> Self {
         SpecialValuesDb {
-            database: Database::create("index.redb").unwrap(),
+            database: Database::create("index.ronedb").unwrap(),
             file: OpenOptions::new()
                 .write(true)
                 .truncate(true)
@@ -99,9 +99,9 @@ impl<V: Value + 'static> ValueAccessor<V> {
     }
 }
 
-/// redb is not designed to support very large values, or values with special requirements (such as alignment or mutability).
+/// ronedb is not designed to support very large values, or values with special requirements (such as alignment or mutability).
 /// There's a hard limit of slightly less than 4GiB per value, and performance is likely to be poor when mutating values above a few megabytes.
-/// Additionally, because redb is copy-on-write, mutating a value in-place is not possible, and therefore mutating large values is slow.
+/// Additionally, because ronedb is copy-on-write, mutating a value in-place is not possible, and therefore mutating large values is slow.
 /// Storing values with alignment requirements is also not supported.
 ///
 /// This example demonstrates one way to handle such values, via a sidecar file.

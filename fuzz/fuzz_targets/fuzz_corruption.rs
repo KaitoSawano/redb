@@ -14,7 +14,7 @@
 
 use arbitrary::Arbitrary;
 use libfuzzer_sys::fuzz_target;
-use redb::{
+use ronedb::{
     BackendError, Database, MultimapTableDefinition, MultimapTableHandle, ReadableDatabase,
     ReadableMultimapTable, ReadableTable, StorageBackend, TableDefinition, TableHandle,
 };

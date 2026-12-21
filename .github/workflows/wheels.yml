@@ -11,7 +11,7 @@ on:
     paths:
       - ".github/workflows/wheels.yml"
       - ".github/check_py_dist.sh"
-      - "crates/redb-python/**"
+      - "crates/ronedb-python/**"
   workflow_dispatch:
 
 permissions:
@@ -57,14 +57,14 @@ jobs:
         with:
           target: ${{ matrix.target }}
           manylinux: ${{ matrix.manylinux }}
-          args: --release --out dist --manifest-path crates/redb-python/Cargo.toml
+          args: --release --out dist --manifest-path crates/ronedb-python/Cargo.toml
 
       - name: Test wheel
         shell: bash
         run: |
-          python -m pip install --no-index --find-links dist redb
+          python -m pip install --no-index --find-links dist ronedb
           python -m pip install pytest hypothesis
-          python -m pytest crates/redb-python/test
+          python -m pytest crates/ronedb-python/test
 
       - uses: actions/upload-artifact@v6
         with:
@@ -82,7 +82,7 @@ jobs:
         uses: PyO3/maturin-action@v1
         with:
           command: sdist
-          args: --out dist --manifest-path crates/redb-python/Cargo.toml
+          args: --out dist --manifest-path crates/ronedb-python/Cargo.toml
 
       - uses: actions/upload-artifact@v6
         with:
@@ -134,11 +134,11 @@ jobs:
           name: python-dist
           path: dist
 
-      - name: Check tag matches redb-python version
+      - name: Check tag matches ronedb-python version
         run: |
-          version=$(sed -n 's/^version = "\(.*\)"$/\1/p' crates/redb-python/Cargo.toml | head -n 1)
+          version=$(sed -n 's/^version = "\(.*\)"$/\1/p' crates/ronedb-python/Cargo.toml | head -n 1)
           if [ "$GITHUB_REF_NAME" != "python-v$version" ]; then
-            echo "Tag $GITHUB_REF_NAME does not match crates/redb-python/Cargo.toml version $version" >&2
+            echo "Tag $GITHUB_REF_NAME does not match crates/ronedb-python/Cargo.toml version $version" >&2
             exit 1
           fi
 
