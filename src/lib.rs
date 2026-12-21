@@ -1,4 +1,3 @@
-// Copyright (c) 2021 Christopher Berner
 // Copyright (c) 2026-present, Aldianokto
 
 #![cfg_attr(not(feature = "std"), no_std)]

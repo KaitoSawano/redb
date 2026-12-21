@@ -1,4 +1,3 @@
-// Copyright (c) 2021 Christopher Berner
 // Copyright (c) 2026-present, Aldianokto
 
 //! `check_integrity()` must verify the pages that only a persistent savepoint still references,

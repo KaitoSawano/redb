@@ -1,4 +1,3 @@
-// Copyright (c) 2021 Christopher Berner
 // Copyright (c) 2026-present, Aldianokto
 
 //! Tests for the state a `Database` is left in when `check_integrity()` fails. The check rebuilds

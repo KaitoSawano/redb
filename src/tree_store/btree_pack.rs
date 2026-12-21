@@ -1,4 +1,3 @@
-// Copyright (c) 2021 Christopher Berner
 // Copyright (c) 2026-present, Aldianokto
 
 // Packs the entries of a tree into fewer pages, for the maximum compaction mode.

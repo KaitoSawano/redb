@@ -1,4 +1,3 @@
-// Copyright (c) 2021 Christopher Berner
 // Copyright (c) 2026-present, Aldianokto
 
 //! BenchDatabase adapters for the engines ronedb is compared against. Kept in this crate so that

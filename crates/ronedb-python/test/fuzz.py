@@ -1,4 +1,3 @@
-# Copyright (c) 2021 Christopher Berner
 # Copyright (c) 2026-present, Aldianokto
 
 """Loops the Hypothesis state machine in test_fuzz.py for a time budget; see `just fuzz_py`.

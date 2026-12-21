@@ -1,4 +1,3 @@
-// Copyright (c) 2021 Christopher Berner
 // Copyright (c) 2026-present, Aldianokto
 
 // The lookup tables that ronedb uses on hot paths, all keyed by an integer. `alloc` has no hash map,

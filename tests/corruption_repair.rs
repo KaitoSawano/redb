@@ -1,4 +1,3 @@
-// Copyright (c) 2021 Christopher Berner
 // Copyright (c) 2026-present, Aldianokto
 
 //! `Builder::set_check_integrity_on_open(true)` runs the crash repair on every open, so the file is

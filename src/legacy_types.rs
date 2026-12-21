@@ -1,4 +1,3 @@
-// Copyright (c) 2021 Christopher Berner
 // Copyright (c) 2026-present, Aldianokto
 
 //! Types that open the tables written before redb 5.0, when the built-in types had no niche

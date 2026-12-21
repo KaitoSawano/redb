@@ -1,4 +1,3 @@
-// Copyright (c) 2021 Christopher Berner
 // Copyright (c) 2026-present, Aldianokto
 
 // The synchronization primitives ronedb locks with. std's are used whenever it is available; builds

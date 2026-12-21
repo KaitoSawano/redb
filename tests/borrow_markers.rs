@@ -1,4 +1,3 @@
-// Copyright (c) 2021 Christopher Berner
 // Copyright (c) 2026-present, Aldianokto
 
 // Every lifetime marker in the crate's types is a `ScopedBorrow`.

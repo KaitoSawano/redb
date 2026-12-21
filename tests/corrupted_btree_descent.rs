@@ -1,4 +1,3 @@
-// Copyright (c) 2021 Christopher Berner
 // Copyright (c) 2026-present, Aldianokto
 
 //! A corrupted branch pointer must not send the btree descent into unbounded recursion. That

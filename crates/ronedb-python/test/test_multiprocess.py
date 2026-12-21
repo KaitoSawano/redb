@@ -1,4 +1,3 @@
-# Copyright (c) 2021 Christopher Berner
 # Copyright (c) 2026-present, Aldianokto
 
 """Checks across real processes, which is how Python programs mostly share a database."""

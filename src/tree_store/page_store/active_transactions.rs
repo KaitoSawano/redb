@@ -1,4 +1,3 @@
-// Copyright (c) 2021 Christopher Berner
 // Copyright (c) 2026-present, Aldianokto
 
 //! The active transaction range of the multi-process locking protocol (`docs/design.md`): a

@@ -1,4 +1,3 @@
-// Copyright (c) 2021 Christopher Berner
 // Copyright (c) 2026-present, Aldianokto
 
 //! Tests for `check_integrity()` with a pending `Durability::None` commit. The check promotes such

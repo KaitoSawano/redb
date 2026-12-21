@@ -1,4 +1,3 @@
-// Copyright (c) 2021 Christopher Berner
 // Copyright (c) 2026-present, Aldianokto
 
 //! Shared benchmark harness: the BenchDatabase trait family that each storage engine
