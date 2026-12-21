@@ -2,7 +2,7 @@
 name = "ronedb-python"
 description = "Python bindings for ronedb"
 publish = false
-version = "0.6.0"
+version = "1.0.0"
 edition.workspace = true
 rust-version.workspace = true
 license.workspace = true

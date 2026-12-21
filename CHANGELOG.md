@@ -1,6 +1,8 @@
-# redb - Changelog
+# ronedb - Changelog
 
-## 5.0.2 - 2026-XX-XX
+## 1.0.0 - 2026-XX-XX
+* Renamed from redb, and version numbering restarts at 1.0.0. The entries below this one are from
+  before the rename.
 * Improve performance of opening a database that was not shut down cleanly, and of
   `check_integrity()`.
 * Improve performance of repair and `check_integrity()` for databases with persistent savepoints.
@@ -35,7 +37,7 @@ The recommended pattern to migrate is to create a new table, and then copy the d
 
 **Important: If you have implemented `Value` for your own type, and its encoding uses
 `Option<&str>`, `Option<String>`, `Option<bool>`, or `Option<char>` (including inside a `Vec`,
-array, or tuple), redb cannot detect the change and will silently misread existing tables.
+array, or tuple), ronedb cannot detect the change and will silently misread existing tables.
 Change the implementation to use `Option<Legacy<T>>` to read existing tables, and use a new
 `TypeName` for the new encoding.**
 
@@ -74,18 +76,18 @@ A number of other APIs have changed in breaking ways:
   `TypeName` and encoding.
 
 ### `no_std` support
-redb can now be built without the standard library by disabling the `std` feature.
+ronedb can now be built without the standard library by disabling the `std` feature.
 
-If you depend on redb with `default-features = false`, add `features = ["std"]` to continue
+If you depend on ronedb with `default-features = false`, add `features = ["std"]` to continue
 building with the standard library.
 
 ### File locking changes
-Database files are now locked using only byte-range locks. On Linux, do not use redb 4.2 or earlier
-on a database that redb 5.x has open. Their locking is incompatible, and only an `ExclusiveWriter`
+Database files are now locked using only byte-range locks. On Linux, do not use ronedb 4.2 or earlier
+on a database that ronedb 5.x has open. Their locking is incompatible, and only an `ExclusiveWriter`
 writer can detect the older version.
 
 A read-only open now fails with `DatabaseError::LockProtocolMismatch` if a read-only handle from
-redb 4.3 or 4.4 has the file open. Previously, this was allowed in `ExclusiveWriter` mode.
+ronedb 4.3 or 4.4 has the file open. Previously, this was allowed in `ExclusiveWriter` mode.
 
 ### Other changes
 * Add `CompactionMode::Maximum`. This reclaims the free space inside pages, which
@@ -102,7 +104,7 @@ redb 4.3 or 4.4 has the file open. Previously, this was allowed in `ExclusiveWri
   the write buffer was in use. The panic now propagates, and later operations return
   `StorageError::PreviousIo` until the database is reopened.
 
-## redb-derive 0.2.1 - 2026-11-13
+## ronedb-derive 0.2.1 - 2026-11-13
 * The derived implementations no longer name `std`, so `#[derive(Key)]` and `#[derive(Value)]`
   work in `#![no_std]` crates.
 
@@ -149,7 +151,7 @@ redb 4.3 or 4.4 has the file open. Previously, this was allowed in `ExclusiveWri
 ## 4.5.0 - 2026-11-05
 ### Multi-process support
 Database files cannot be shared between processes using these modes and processes using the
-`experimental-multiprocess` feature of redb 4.3 or 4.4. Their locking is incompatible, and 4.5
+`experimental-multiprocess` feature of ronedb 4.3 or 4.4. Their locking is incompatible, and 4.5
 can't detect the older processes.
 * Add `Builder::set_concurrency_mode()`, which takes a `ConcurrencyMode` configuring how processes
   may share the database.
@@ -187,24 +189,24 @@ can't detect the older processes.
   `write_misses()` near `u64::MAX` in release builds when called while another thread is writing.
 * Repair, `check_integrity()`, and `commit()` report some forms of file corruption as `StorageError::Corrupted` instead of panicking. This cannot occur in normal operation, and only effects database which were externally modified.
 
-## redb-derive 0.2.0 - 2026-10-13
+## ronedb-derive 0.2.0 - 2026-10-13
 * Fix `#[derive(Value)]` and `#[derive(Key)]` failing to compile on structs whose lifetimes are
   named `'a` or `'b`; the generated implementations no longer shadow the struct's lifetimes.
 * Fix the derived implementations calling inherent methods named `fixed_width`, `from_bytes`,
   `as_bytes`, or `type_name` on field types, instead of the `Value` trait methods. The
   generated code now uses fully qualified paths, and no longer requires the `Value` and `Key`
   traits to be in scope at the derive site.
-* Add `#[redb(crate = "...")]` to name the crate the implementations are generated for, when
-  redb is renamed or present in several versions. Structs with fields require redb 3.0+.
+* Add `#[ronedb(crate = "...")]` to name the crate the implementations are generated for, when
+  ronedb is renamed or present in several versions. Structs with fields require ronedb 3.0+.
 * Fix derived structs producing the same `TypeName` when two field types with different
   definitions share a name, such as a user-defined type named `String` and the built-in
-  `String`. User-defined field types (including the `chrono` types redb provides) are now
+  `String`. User-defined field types (including the `chrono` types ronedb provides) are now
   tagged in the derived `TypeName`, so structs containing them change type identity: their
   existing tables report `TableTypeMismatch` and must be migrated. Structs whose fields are
   all built-in types are unaffected.
 * `#[derive(Value)]` on a struct with exactly one field now forwards the field's `Value::NICHE`,
   so `Option` of such a struct is encoded as `Option` of the field is. The generated code refers
-  to `Value::NICHE`, so such a struct can only be derived against redb 4.4.0 or newer; other
+  to `Value::NICHE`, so such a struct can only be derived against ronedb 4.4.0 or newer; other
   structs are unaffected.
 
 ## 4.4.0 - 2026-10-13
@@ -469,7 +471,7 @@ can't detect the older processes.
   internal pages in the database (i.e. a sufficient condition is that more than 4KiB of key-value
   pairs were between the two keys) then these methods would perform as if the argument had been
   `start..`
-* Fix performance regression, from redb 2.x, where `Durability::None` commits could become linearly
+* Fix performance regression, from ronedb 2.x, where `Durability::None` commits could become linearly
   slower during a series of transactions.
 
 ## 2.6.3 - 2025-08-23
@@ -489,7 +491,7 @@ can't detect the older processes.
 ## 3.0.0 - 2025-08-09
 
 ### Removes support for file format v2.
-Use `Database::upgrade()`, in redb 2.6, to migrate to the v3 file format.
+Use `Database::upgrade()`, in ronedb 2.6, to migrate to the v3 file format.
 
 ### General storage optimizations
 The v3 file format has been further optimized to reduce the size of the database. Databases with only
@@ -512,7 +514,7 @@ For example, `TableDefinition<u64, (&str, u32)>` becomes `TableDefinition<u64, L
 Fixed width tuples, such as `(u32, u64)` are backwards compatible.
 
 ### Derive for Key and Value traits
-`Key` and `Value` can be derived using the `redb-derive` crate. Note that it does not support
+`Key` and `Value` can be derived using the `ronedb-derive` crate. Note that it does not support
 schema migration. The recommended pattern to migrate schema is to create a new table, and then
 perform a migration from the old table to the new table.
 
@@ -558,8 +560,8 @@ about 0.2% of the database file size.
   future optimization
 
 ## 2.6.1 - 2025-07-24
-* Fix a forward compatibility issue which caused a crash when opening databases created with redb
-  3.x. Note that opening 3.x databases with redb 2.x is not generally supported and only works
+* Fix a forward compatibility issue which caused a crash when opening databases created with ronedb
+  3.x. Note that opening 3.x databases with ronedb 2.x is not generally supported and only works
   in certain situations.
 
 ## 2.6.0 - 2025-05-22
@@ -588,7 +590,7 @@ and `Database::upgrade()`, respectively, to enable and migrate to v3.
 ## 2.4.0 - 2024-12-30
 * Add `Database::cache_stats()`
 * Fix `open()` and `create()` to return `InvalidData` when they are called on a database file
-  that is not a valid redb database
+  that is not a valid ronedb database
 * Significantly speed up `restore_savepoint()`. The time is takes now scales with the change delta
   since the savepoint was captured, rather than the size of the database file
 * `DatabaseStats::fragmented_bytes()` is now more accurate
@@ -664,8 +666,8 @@ backwards compatible with 1.x. To upgrade, consider using a pattern like that sh
 ### Other changes
 * `check_integrity()` now returns a `DatabaseError` instead of a `StorageError`
 * Table metadata methods have moved to a new `ReadableTableMetadata` trait
-* Rename `RedbKey` to `Key`
-* Rename `RedbValue` to `Value`
+* Rename `RonedbKey` to `Key`
+* Rename `RonedbValue` to `Value`
 * Remove lifetimes from read-only tables
 * Remove lifetime from `WriteTransaction` and `ReadTransaction`
 * Remove `drain()` and `drain_filter()` from `Table`. Use `retain`, `retain_in`, `extract_if` or `extract_from_if` instead
@@ -694,8 +696,8 @@ backwards compatible with 1.x. To upgrade, consider using a pattern like that sh
 * Add support for custom storage backends. This is done by implementing the `StorageBackend` trait and
   using the `Builder::create_with_backend` function. This allows the database to be stored in a location other
   than the filesystem
-* Implement `RedbKey` and `RedbValue` for `char`
-* Implement `RedbKey` and `RedbValue` for `bool`
+* Implement `RonedbKey` and `RonedbValue` for `char`
+* Implement `RonedbKey` and `RonedbValue` for `bool`
 * Implement `TableHandle` for `Table`
 * Implement `MultimapTableHandle` for `MultimapTable`
 * Fix panic that could occur when inserting a large number of fixed width values into a table within a single transaction
@@ -704,8 +706,8 @@ backwards compatible with 1.x. To upgrade, consider using a pattern like that sh
 * Support additional platforms
 
 ## 1.3.0 - 2023-10-22
-* Implement `RedbKey` for `Option<T>`
-* Implement `RedbValue` for `Vec<T>`
+* Implement `RonedbKey` for `Option<T>`
+* Implement `RonedbValue` for `Vec<T>`
 * Implement `Debug` for tables
 * Add `ReadableTable::first()` and `last()` which retrieve the first and last key-value pairs, respectively`
 * Reduce lock contention for mixed read-write workloads
@@ -751,7 +753,7 @@ backwards compatible with 1.x. To upgrade, consider using a pattern like that sh
 
 ## 1.0.0 - 2023-06-16
 ### Announcement
-redb has reached its first stable release! The file format is now gauranteed to be backward compatible,
+ronedb has reached its first stable release! The file format is now gauranteed to be backward compatible,
 and the API is stable. I've run pretty extensive fuzz testing, but please report any bugs you encounter.
 
 The following features are complete:
@@ -792,7 +794,7 @@ The following features are complete:
   released
 * Optimize `restore_savepoint()` to be ~30x faster
 * Add experimental support for WASI. This requires nightly
-* Implement `RedbKey` for `()`
+* Implement `RonedbKey` for `()`
 * Fix some rare crash and data corruption bugs
 
 ## 0.17.0 - 2023-05-09
@@ -827,7 +829,7 @@ The following features are complete:
 
 ## 0.14.0 - 2023-03-26
 * Remove `Builder::create_mmapped()` and `Builder::open_mmapped()`. The mmap backend has been removed
-  because it was infeasible to prove that it was sound. This makes the redb API entirely safe,
+  because it was infeasible to prove that it was sound. This makes the ronedb API entirely safe,
   and the remaining `File` based backed is within a factor of ~2x on all workloads that I've benchmarked
 * Make `Table` implement `Send`. It is now possible to insert into multiple `Table`s concurrently
 * Expose `AccessGuardMut`, `Drain` and `DrainFilter` in the public API
@@ -851,7 +853,7 @@ The following features are complete:
 * Add `pop_first()` and `pop_last()` to `Table`
 * Add `drain()` to `Table`
 * Add support for `Option<T>` as a value type
-* Add support for user defined key and value types. Users must implement `RedbKey` and/or `RedbValue`
+* Add support for user defined key and value types. Users must implement `RonedbKey` and/or `RonedbValue`
 * Change `get()`, `insert()`, `remove()`...etc to take arguments of type `impl Borrow<SelfType>`
 * Return `Error::UpgradeRequired` when opening a file with an outdated file format
 * Improve support for 32bit platforms
@@ -937,7 +939,7 @@ The following features are complete:
 
 ## 0.3.0 - 2022-07-19
 * Fix a serious data corruption issue that caused many write operations to corrupt the database
-* Make redb region size configurable
+* Make ronedb region size configurable
 * Implement garbage collection of empty regions
 * Fixes and optimizations to make the file format more efficient
 

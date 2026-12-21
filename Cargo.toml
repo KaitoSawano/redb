@@ -2,7 +2,7 @@
 name = "ronedb"
 description = "Rust Embedded DataBase"
 readme = "README.md"
-version = "5.0.1"
+version = "1.0.0"
 # Development and CI files. maturin builds the ronedb-python sdist from this same file list, so
 # they are left out of both packages
 exclude = [
