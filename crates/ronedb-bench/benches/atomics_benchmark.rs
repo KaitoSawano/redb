@@ -1,3 +1,6 @@
+// Copyright (c) 2021 Christopher Berner
+// Copyright (c) 2026-present, Aldianokto
+
 use std::hint::black_box;
 use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::{Mutex, RwLock};

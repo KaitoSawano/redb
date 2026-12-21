@@ -1,3 +1,6 @@
+// Copyright (c) 2021 Christopher Berner
+// Copyright (c) 2026-present, Aldianokto
+
 use crate::tree_store::page_store::{
     MAX_PAIR_LENGTH, MAX_VALUE_LENGTH, Page, PageImpl, PageMut, xxh3_checksum,
 };

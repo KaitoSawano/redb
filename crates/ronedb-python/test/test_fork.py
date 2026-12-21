@@ -1,3 +1,6 @@
+# Copyright (c) 2021 Christopher Berner
+# Copyright (c) 2026-present, Aldianokto
+
 """A forked child shares its parent's open database file, and the locks on it."""
 
 from __future__ import annotations

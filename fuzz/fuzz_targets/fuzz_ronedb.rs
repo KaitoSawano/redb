@@ -1,3 +1,6 @@
+// Copyright (c) 2021 Christopher Berner
+// Copyright (c) 2026-present, Aldianokto
+
 #![no_main]
 
 use libfuzzer_sys::fuzz_target;

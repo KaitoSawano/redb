@@ -1,3 +1,6 @@
+// Copyright (c) 2021 Christopher Berner
+// Copyright (c) 2026-present, Aldianokto
+
 mod btree;
 mod btree_base;
 mod btree_cursor;

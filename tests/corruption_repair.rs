@@ -1,3 +1,6 @@
+// Copyright (c) 2021 Christopher Berner
+// Copyright (c) 2026-present, Aldianokto
+
 //! `Builder::set_check_integrity_on_open(true)` runs the crash repair on every open, so the file is
 //! verified before anything in it is trusted. On an intact file the open must succeed and keep the
 //! data. On a corrupted file it must return an error, or open a database that `check_integrity()`

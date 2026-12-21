@@ -1,3 +1,6 @@
+// Copyright (c) 2021 Christopher Berner
+// Copyright (c) 2026-present, Aldianokto
+
 use crate::{Key, TypeName, Value};
 use core::cmp::Ordering;
 use uuid::Uuid;

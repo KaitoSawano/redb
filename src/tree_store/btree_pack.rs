@@ -1,3 +1,6 @@
+// Copyright (c) 2021 Christopher Berner
+// Copyright (c) 2026-present, Aldianokto
+
 // Packs the entries of a tree into fewer pages, for the maximum compaction mode.
 //
 // The tree is walked bottom-up. At each branch whose children are leaves, the pairs of those

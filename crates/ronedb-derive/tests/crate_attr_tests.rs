@@ -1,3 +1,6 @@
+// Copyright (c) 2021 Christopher Berner
+// Copyright (c) 2026-present, Aldianokto
+
 //! Tests for `#[ronedb(crate = "...")]`, which names the crate the implementations are generated
 //! for when it is not reachable as `::ronedb`, such as deriving against two versions of ronedb
 //! from the same crate.

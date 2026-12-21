@@ -1,3 +1,6 @@
+// Copyright (c) 2021 Christopher Berner
+// Copyright (c) 2026-present, Aldianokto
+
 // Every lifetime marker in the crate's types is a `ScopedBorrow`.
 //
 // A borrow recorded only as `PhantomData<&'a ()>` has no drop glue that names `'a`, so the

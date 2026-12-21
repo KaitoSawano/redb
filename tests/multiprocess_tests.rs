@@ -1,3 +1,6 @@
+// Copyright (c) 2021 Christopher Berner
+// Copyright (c) 2026-present, Aldianokto
+
 #[cfg(any(target_os = "linux", target_vendor = "apple", windows))]
 use ronedb::backends::FileBackend;
 use ronedb::backends::InMemoryBackend;

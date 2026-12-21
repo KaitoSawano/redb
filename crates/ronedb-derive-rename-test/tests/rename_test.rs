@@ -1,3 +1,6 @@
+// Copyright (c) 2021 Christopher Berner
+// Copyright (c) 2026-present, Aldianokto
+
 // This package depends on ronedb only under the name `renamed_ronedb`, so the derives work only
 // through `#[ronedb(crate = "...")]`, and any stray `ronedb` path in the generated code fails to
 // compile here.

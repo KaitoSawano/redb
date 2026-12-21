@@ -1,3 +1,6 @@
+# Copyright (c) 2021 Christopher Berner
+# Copyright (c) 2026-present, Aldianokto
+
 """Example-based checks of the bindings."""
 
 from __future__ import annotations

@@ -1,3 +1,6 @@
+# Copyright (c) 2021 Christopher Berner
+# Copyright (c) 2026-present, Aldianokto
+
 """Model-based fuzzing of the bindings with Hypothesis.
 
 The state machine drives ronedb through the Python API and a pure-Python model side by side,

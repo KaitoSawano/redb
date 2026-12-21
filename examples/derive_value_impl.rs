@@ -1,3 +1,6 @@
+// Copyright (c) 2021 Christopher Berner
+// Copyright (c) 2026-present, Aldianokto
+
 use ronedb::{Database, Error, ReadableDatabase, TableDefinition};
 
 use ronedb_derive::{Key, Value};

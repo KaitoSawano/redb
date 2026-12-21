@@ -1,3 +1,6 @@
+// Copyright (c) 2021 Christopher Berner
+// Copyright (c) 2026-present, Aldianokto
+
 #[allow(unused_imports)]
 use ronedb::ReadableTable;
 use ronedb::{Database, Key, ReadableDatabase, TableDefinition, TableError, TypeName, Value};

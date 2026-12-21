@@ -1,3 +1,6 @@
+// Copyright (c) 2021 Christopher Berner
+// Copyright (c) 2026-present, Aldianokto
+
 // Built without std, so that the derived implementations are checked to need none
 #![no_std]
 

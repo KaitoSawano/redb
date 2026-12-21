@@ -1,3 +1,6 @@
+// Copyright (c) 2021 Christopher Berner
+// Copyright (c) 2026-present, Aldianokto
+
 use core::ops::Range;
 
 fn round_up_to_multiple_of(value: u64, multiple: u64) -> u64 {

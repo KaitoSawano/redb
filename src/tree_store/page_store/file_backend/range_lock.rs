@@ -1,3 +1,6 @@
+// Copyright (c) 2021 Christopher Berner
+// Copyright (c) 2026-present, Aldianokto
+
 use std::fs::File;
 use std::io;
 #[cfg(any(target_os = "linux", target_vendor = "apple", windows))]

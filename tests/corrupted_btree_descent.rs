@@ -1,3 +1,6 @@
+// Copyright (c) 2021 Christopher Berner
+// Copyright (c) 2026-present, Aldianokto
+
 //! A corrupted branch pointer must not send the btree descent into unbounded recursion. That
 //! overflows the stack, which aborts the process rather than unwinding, so it cannot be reported
 //! as an error or caught by the caller. See https://github.com/cberner/redb/issues/1332

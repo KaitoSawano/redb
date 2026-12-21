@@ -1,3 +1,6 @@
+# Copyright (c) 2021 Christopher Berner
+# Copyright (c) 2026-present, Aldianokto
+
 from . import ronedb as _extension
 from .ronedb import *
 from .ronedb import bool, bytes, open, str

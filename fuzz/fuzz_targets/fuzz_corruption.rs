@@ -1,3 +1,6 @@
+// Copyright (c) 2021 Christopher Berner
+// Copyright (c) 2026-present, Aldianokto
+
 #![no_main]
 //! Corrupts a committed database and checks that opening it with
 //! `set_check_integrity_on_open(true)`, then `check_integrity()`, restoring each persistent

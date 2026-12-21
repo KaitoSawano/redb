@@ -1,3 +1,6 @@
+// Copyright (c) 2021 Christopher Berner
+// Copyright (c) 2026-present, Aldianokto
+
 #[cfg(not(target_os = "wasi"))]
 mod multithreading_test {
     use ronedb::{Database, ReadableDatabase, ReadableTable, ReadableTableMetadata, TableDefinition};

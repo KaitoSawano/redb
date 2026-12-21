@@ -1,3 +1,6 @@
+// Copyright (c) 2021 Christopher Berner
+// Copyright (c) 2026-present, Aldianokto
+
 //! Regression test for a crash during a transaction that grows the database file.
 //!
 //! `grow()` extends the file with `set_len` and a subsequent commit writes the grown layout into

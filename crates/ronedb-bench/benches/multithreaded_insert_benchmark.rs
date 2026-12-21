@@ -1,3 +1,6 @@
+// Copyright (c) 2021 Christopher Berner
+// Copyright (c) 2026-present, Aldianokto
+
 use std::{fs, process, thread};
 use tempfile::NamedTempFile;
 

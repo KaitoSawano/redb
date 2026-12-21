@@ -1,3 +1,6 @@
+// Copyright (c) 2021 Christopher Berner
+// Copyright (c) 2026-present, Aldianokto
+
 //! The active transaction range of the multi-process locking protocol (`docs/design.md`): a
 //! handle reading transaction `t` holds the byte `TXN_BASE + t` shared for as long as it reads
 //! it, and a writer about to reclaim pages asks which of those bytes other processes hold.

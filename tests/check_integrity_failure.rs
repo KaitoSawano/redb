@@ -1,3 +1,6 @@
+// Copyright (c) 2021 Christopher Berner
+// Copyright (c) 2026-present, Aldianokto
+
 //! Tests for the state a `Database` is left in when `check_integrity()` fails. The check rebuilds
 //! the allocator state, so a failure part way through leaves one that no longer describes the file.
 //! The database must refuse to write rather than allocate against it.

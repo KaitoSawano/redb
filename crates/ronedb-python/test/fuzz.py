@@ -1,3 +1,6 @@
+# Copyright (c) 2021 Christopher Berner
+# Copyright (c) 2026-present, Aldianokto
+
 """Loops the Hypothesis state machine in test_fuzz.py for a time budget; see `just fuzz_py`.
 
 A failure is shrunk to a minimal sequence of steps and saved in the Hypothesis example

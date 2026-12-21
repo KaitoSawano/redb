@@ -1,3 +1,6 @@
+// Copyright (c) 2021 Christopher Berner
+// Copyright (c) 2026-present, Aldianokto
+
 use crate::error::{PyErrExt, TableChangedDuringIteration};
 use crate::fork::ProcessLocal;
 use crate::transaction::PyWriteTransaction;

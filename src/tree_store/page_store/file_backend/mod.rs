@@ -1,3 +1,6 @@
+// Copyright (c) 2021 Christopher Berner
+// Copyright (c) 2026-present, Aldianokto
+
 #[cfg(any(windows, unix, target_os = "wasi"))]
 mod optimized;
 #[cfg(any(windows, unix, target_os = "wasi"))]

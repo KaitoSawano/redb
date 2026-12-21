@@ -1,3 +1,6 @@
+// Copyright (c) 2021 Christopher Berner
+// Copyright (c) 2026-present, Aldianokto
+
 use ronedb::{Database, Error, TableDefinition};
 use ronedb::{ReadableDatabase, TableHandle};
 use std::time::Instant;

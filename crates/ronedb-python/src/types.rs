@@ -1,3 +1,6 @@
+// Copyright (c) 2021 Christopher Berner
+// Copyright (c) 2026-present, Aldianokto
+
 use ::ronedb::Value;
 use pyo3::IntoPyObjectExt;
 use pyo3::exceptions::PyTypeError;

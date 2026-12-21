@@ -1,3 +1,6 @@
+// Copyright (c) 2021 Christopher Berner
+// Copyright (c) 2026-present, Aldianokto
+
 use crate::error::{DatabaseClosed, PyErrExt, TransactionInProgress};
 use crate::fork::ProcessLocal;
 use crate::transaction::{PyReadTransaction, PyWriteTransaction};

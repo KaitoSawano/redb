@@ -1,3 +1,6 @@
+// Copyright (c) 2021 Christopher Berner
+// Copyright (c) 2026-present, Aldianokto
+
 use alloc::borrow::Cow;
 use alloc::format;
 use alloc::string::String;

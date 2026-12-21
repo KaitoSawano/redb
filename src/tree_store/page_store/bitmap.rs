@@ -1,3 +1,6 @@
+// Copyright (c) 2021 Christopher Berner
+// Copyright (c) 2026-present, Aldianokto
+
 use crate::tree_store::page_store::xxh3_checksum;
 use alloc::vec;
 use alloc::vec::Vec;

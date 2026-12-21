@@ -1,3 +1,6 @@
+// Copyright (c) 2021 Christopher Berner
+// Copyright (c) 2026-present, Aldianokto
+
 //! Tests for `check_integrity()` with a pending `Durability::None` commit. The check promotes such
 //! a commit to durable when the live state verifies (so acknowledged data is not lost); it refuses
 //! to promote when the backing file was externally truncated or extended, falling back to

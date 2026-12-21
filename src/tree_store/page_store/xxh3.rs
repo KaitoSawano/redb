@@ -1,3 +1,6 @@
+// Copyright (c) 2021 Christopher Berner
+// Copyright (c) 2026-present, Aldianokto
+
 // Copyright (c) 2022 Christopher Berner
 //
 // MIT License
