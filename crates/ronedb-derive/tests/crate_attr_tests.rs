@@ -1,47 +1,7 @@
 // Copyright (c) 2026-present, Aldianokto
 
 //! Tests for `#[ronedb(crate = "...")]`, which names the crate the implementations are generated
-//! for when it is not reachable as `::ronedb`, such as deriving against two versions of ronedb
-//! from the same crate.
-//!
-//! The composed type name of a struct with fields reads the field types' `TypeName`s only
-//! through `TypeName::new`, `name()`, and `PartialEq`, so that it compiles against every ronedb
-//! version exposing those -- ronedb 3.0 on. ronedb 2.6 keeps `name()` private, so the 2.6 struct
-//! here is a unit struct, the most that version can derive. A struct with one field forwards
-//! `Value::NICHE`, which ronedb 3.0 lacks, so the 3.0 structs here have two fields or more.
-
-mod old {
-    use ronedb_derive::{Key, Value};
-
-    #[derive(Value, Key, Debug, PartialEq, Eq, PartialOrd, Ord)]
-    #[ronedb(crate = "redb2_6")]
-    pub struct OldValue;
-}
-
-mod old3 {
-    use ronedb_derive::{Key, Value};
-
-    // A user-defined field type, so the tagging in the composed type name runs against the old
-    // version too.
-    #[derive(Value, Key, Debug, PartialEq, Eq, PartialOrd, Ord)]
-    #[ronedb(crate = "redb3_0")]
-    pub struct Old3Inner {
-        pub tag: u16,
-        pub flag: bool,
-    }
-
-    #[derive(Value, Key, Debug, PartialEq, Eq, PartialOrd, Ord)]
-    #[ronedb(crate = "redb3_0")]
-    pub struct Old3Value {
-        pub id: u32,
-        pub inner: Old3Inner,
-        // ronedb 3.0 classifies composites of user-defined types as built-in (the classification
-        // bubbling is new in 4.2), so this field renders untagged, matching 3.0's own type
-        // names -- which collide for such composites -- rather than 4.2's.
-        pub maybe: Option<Old3Inner>,
-        pub name: String,
-    }
-}
+//! for when it is not reachable as `::ronedb`.
 
 mod new {
     use ronedb_derive::{Key, Value};
@@ -55,12 +15,9 @@ mod new {
 }
 
 use new::NewValue;
-use old::OldValue;
-use old3::{Old3Inner, Old3Value};
 use ronedb::ReadableDatabase;
 #[allow(unused_imports)]
 use ronedb::ReadableTable;
-use redb3_0::ReadableDatabase as _;
 
 fn create_tempfile() -> tempfile::NamedTempFile {
     if cfg!(target_os = "wasi") {
@@ -70,50 +27,10 @@ fn create_tempfile() -> tempfile::NamedTempFile {
     }
 }
 
-const OLD_TABLE: redb2_6::TableDefinition<u32, OldValue> = redb2_6::TableDefinition::new("old");
-const OLD3_TABLE: redb3_0::TableDefinition<u32, Old3Value> = redb3_0::TableDefinition::new("old3");
 const NEW_TABLE: ronedb::TableDefinition<u32, NewValue> = ronedb::TableDefinition::new("new");
 
 #[test]
-fn derives_for_both_ronedb_versions() {
-    let old_file = create_tempfile();
-    let old_db = redb2_6::Database::create(old_file.path()).unwrap();
-    let write_txn = old_db.begin_write().unwrap();
-    {
-        let mut table = write_txn.open_table(OLD_TABLE).unwrap();
-        table.insert(1, &OldValue).unwrap();
-    }
-    write_txn.commit().unwrap();
-    let read_txn = old_db.begin_read().unwrap();
-    let table = read_txn.open_table(OLD_TABLE).unwrap();
-    assert_eq!(table.get(1).unwrap().unwrap().value(), OldValue);
-
-    let old3_value = Old3Value {
-        id: 7,
-        inner: Old3Inner { tag: 3, flag: true },
-        maybe: Some(Old3Inner {
-            tag: 5,
-            flag: false,
-        }),
-        name: "old3".to_string(),
-    };
-    assert_eq!(
-        <Old3Value as redb3_0::Value>::type_name().name(),
-        "Old3Value {id: u32, inner: Old3Inner {tag: u16, flag: bool}#user, \
-         maybe: Option<Old3Inner {tag: u16, flag: bool}>, name: String}"
-    );
-    let old3_file = create_tempfile();
-    let old3_db = redb3_0::Database::create(old3_file.path()).unwrap();
-    let write_txn = old3_db.begin_write().unwrap();
-    {
-        let mut table = write_txn.open_table(OLD3_TABLE).unwrap();
-        table.insert(1, &old3_value).unwrap();
-    }
-    write_txn.commit().unwrap();
-    let read_txn = old3_db.begin_read().unwrap();
-    let table = read_txn.open_table(OLD3_TABLE).unwrap();
-    assert_eq!(table.get(1).unwrap().unwrap().value(), old3_value);
-
+fn derives_with_crate_attribute() {
     let new_file = create_tempfile();
     let new_db = ronedb::Database::create(new_file.path()).unwrap();
     let write_txn = new_db.begin_write().unwrap();

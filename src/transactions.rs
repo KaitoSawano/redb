@@ -130,7 +130,7 @@ impl Value for PageList<'_> {
     }
 
     fn type_name() -> TypeName {
-        TypeName::internal("redb::PageList")
+        TypeName::internal("ronedb::PageList")
     }
 }
 
@@ -191,7 +191,7 @@ impl Value for TransactionIdWithPagination {
     }
 
     fn type_name() -> TypeName {
-        TypeName::internal("redb::TransactionIdWithPagination")
+        TypeName::internal("ronedb::TransactionIdWithPagination")
     }
 }
 
@@ -264,7 +264,7 @@ impl Value for AllocatorStateKey {
     }
 
     fn type_name() -> TypeName {
-        TypeName::internal("redb::AllocatorStateKey")
+        TypeName::internal("ronedb::AllocatorStateKey")
     }
 }
 

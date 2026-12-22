@@ -56,8 +56,6 @@ libc = "0.2.174"
 [dev-dependencies]
 rand = "0.10.1"
 tempfile = "3.5.0"
-# for backwards compatibility testing - pin at 2.6.0
-redb2_6 = { version = "=2.6.0", package = "redb" }
 uuid = { version= "1.17.0", features = ["v4"] }
 ronedb-derive = { path = "./crates/ronedb-derive" }
 

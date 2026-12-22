@@ -3,6 +3,8 @@
 ## 1.0.0 - 2026-XX-XX
 * Renamed from redb, and version numbering restarts at 1.0.0. The entries below this one are from
   before the rename.
+* The file magic number and the internal type names stored in the file changed, so database files
+  created by redb cannot be opened, and files created by ronedb cannot be opened by redb.
 * Improve performance of opening a database that was not shut down cleanly, and of
   `check_integrity()`.
 * Improve performance of repair and `check_integrity()` for databases with persistent savepoints.

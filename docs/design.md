@@ -84,7 +84,7 @@ controls which transaction pointer is the primary.
 * 4 bytes: data pages in partial trailing region
 * 32 bytes: padding to 64 bytes
 
-`magic number` must be set to the ASCII letters 'redb' followed by 0x1A, 0x0A, 0xA9, 0x0D, 0x0A. This sequence is
+`magic number` must be set to the ASCII letters 'rone' followed by 0x1A, 0x0A, 0xA9, 0x0D, 0x0A. This sequence is
 inspired by the PNG magic number.
 
 `god byte`, so named because this byte controls the state of the entire database, is a bitfield containing four flags:
