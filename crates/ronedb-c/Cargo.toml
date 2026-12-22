@@ -1,0 +1,22 @@
+[package]
+name = "ronedb-c"
+description = "C API for ronedb, for use from other programming languages"
+publish = false
+version = "1.0.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+homepage.workspace = true
+repository.workspace = true
+authors.workspace = true
+
+[lib]
+name = "ronedb_c"
+doc = false
+crate-type = ["cdylib", "staticlib"]
+
+[dependencies]
+ronedb = { path = "../.." }
+
+[dev-dependencies]
+tempfile = "3.5.0"

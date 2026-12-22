@@ -30,7 +30,7 @@ repository.workspace = true
 authors.workspace = true
 
 [workspace]
-members = [".", "crates/ronedb-bench", "crates/ronedb-bench-compare", "crates/ronedb-derive", "crates/ronedb-derive-rename-test", "crates/ronedb-python"]
+members = [".", "crates/ronedb-bench", "crates/ronedb-bench-compare", "crates/ronedb-c", "crates/ronedb-derive", "crates/ronedb-derive-rename-test", "crates/ronedb-python"]
 default-members = [".", "crates/ronedb-derive", "crates/ronedb-derive-rename-test", "crates/ronedb-python"]
 
 [workspace.package]
